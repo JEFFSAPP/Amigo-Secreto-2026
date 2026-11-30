@@ -113,11 +113,11 @@
                 title="Ativar/Desativar Efeitos Sonoros">
                 <span id="soundIcon" class="text-base leading-none">🔊</span>
             </button>
-            <!-- Botão de Participantes -->
+            <!-- Botão de Participantes & Caricaturas -->
             <button type="button" onclick="openGroupModal()" 
                 class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition active:scale-95">
                 <span>👥</span>
-                <span id="registeredBadge">0 / 9</span>
+                <span id="registeredBadge">0 / 10</span>
             </button>
             <!-- Botão Sair -->
             <button type="button" id="logoutBtn" onclick="logoutUser()" 
@@ -131,7 +131,7 @@
     <main class="flex-1 w-full max-w-xl mx-auto px-4 py-3 flex flex-col items-center justify-center z-10">
 
         <!-- =====================================================================
-             TELA 1: AUTENTICAÇÃO (LOGIN OU CADASTRO)
+             TELA 1: AUTENTICAÇÃO (LOGIN, CADASTRO OU REDEFINIÇÃO DE SENHA)
              ===================================================================== -->
         <section id="authSection" class="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-7 shadow-2xl">
             
@@ -172,6 +172,12 @@
                     class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-purple-950 font-display text-lg font-bold py-3.5 px-6 rounded-2xl border-b-4 border-amber-700 active:border-b-0 active:translate-y-0.5 transition-all shadow-lg mt-2">
                     🚀 ENTRAR NO APP
                 </button>
+
+                <div class="text-center pt-1">
+                    <button type="button" onclick="switchAuthTab('reset')" class="text-xs text-amber-300 hover:text-amber-200 underline">
+                        Esqueci minha senha de 4 dígitos
+                    </button>
+                </div>
             </form>
 
             <!-- FORMULÁRIO DE CADASTRO -->
@@ -196,13 +202,19 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">3. Crie uma Senha Provisória (4 dígitos)</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">3. Seu E-mail (para recuperar acesso)</label>
+                    <input type="email" id="regEmail" required placeholder="seuemail@exemplo.com" autocomplete="email"
+                        class="w-full rounded-2xl bg-purple-950/70 border border-white/20 px-4 py-3.5 text-sm font-semibold text-white placeholder-purple-300/50 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">4. Crie uma Senha Provisória (4 dígitos)</label>
                     <input type="text" id="regPassword" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
                         oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
                         placeholder="Ex: 1432"
                         class="w-full rounded-2xl bg-purple-950/70 border border-white/20 px-4 py-3.5 text-center tracking-[0.5em] text-xl font-bold text-white placeholder-purple-300/40 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30 outline-none transition">
                     
-                    <!-- AVISO OTIMIZADO DE SEGURANÇA -->
+                    <!-- AVISO DE SEGURANÇA -->
                     <div class="mt-2.5 bg-amber-400/15 border border-amber-300/40 rounded-2xl p-3 flex items-start gap-2.5">
                         <span class="text-lg leading-none mt-0.5">🛡️</span>
                         <p class="text-[11px] sm:text-xs text-amber-100 leading-relaxed">
@@ -217,6 +229,45 @@
                     ✅ CONCLUIR CADASTRO
                 </button>
             </form>
+
+            <!-- FORMULÁRIO DE REDEFINIÇÃO DE SENHA VIA E-MAIL CADASTRADO -->
+            <form id="resetForm" onsubmit="handleResetPassword(event)" class="hidden space-y-4">
+                <div class="text-center mb-2">
+                    <h2 class="font-display text-2xl font-bold text-white">Redefinir Senha</h2>
+                    <p class="text-xs text-purple-200 mt-0.5">Confirme seu @usuário e o e-mail usado no cadastro para criar um novo PIN de 4 dígitos.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Seu @usuário</label>
+                    <input type="text" id="resetUsername" required placeholder="Ex: @jeff"
+                        class="w-full rounded-2xl bg-purple-950/70 border border-white/20 px-4 py-3 text-sm font-semibold text-white placeholder-purple-300/50 focus:border-amber-400 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">E-mail cadastrado</label>
+                    <input type="email" id="resetEmail" required placeholder="seuemail@exemplo.com"
+                        class="w-full rounded-2xl bg-purple-950/70 border border-white/20 px-4 py-3 text-sm font-semibold text-white placeholder-purple-300/50 focus:border-amber-400 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Nova Senha Provisória (4 dígitos)</label>
+                    <input type="text" id="resetNewPassword" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+                        placeholder="Ex: 2580"
+                        class="w-full rounded-2xl bg-purple-950/70 border border-white/20 px-4 py-3 text-center tracking-[0.5em] text-xl font-bold text-white placeholder-purple-300/40 focus:border-amber-400 outline-none">
+                </div>
+
+                <button type="submit" id="resetSubmitBtn"
+                    class="w-full bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-purple-950 font-display text-base font-bold py-3.5 px-6 rounded-2xl border-b-4 border-indigo-700 active:border-b-0 transition-all shadow-lg">
+                    🔄 SALVAR NOVA SENHA E ENTRAR
+                </button>
+
+                <div class="text-center">
+                    <button type="button" onclick="switchAuthTab('login')" class="text-xs text-purple-200 hover:text-white underline">
+                        ← Voltar para o login
+                    </button>
+                </div>
+            </form>
         </section>
 
         <!-- =====================================================================
@@ -225,7 +276,7 @@
         <section id="appSection" class="hidden w-full space-y-4">
             
             <!-- Cartão de Identificação do Usuário Logado -->
-            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3 flex items-center justify-between">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
                     <div id="userMiniAvatar" class="w-11 h-11 rounded-full bg-amber-300 border-2 border-white overflow-hidden flex-shrink-0 p-0.5"></div>
                     <div>
@@ -233,9 +284,20 @@
                         <h2 id="loggedUserName" class="font-display text-lg font-bold text-white leading-tight">Nome</h2>
                     </div>
                 </div>
-                <span id="drawStatusPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                    🎁 Falta sortear
-                </span>
+                <div class="flex flex-col items-end gap-1">
+                    <span id="drawStatusPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                        🎁 Falta sortear
+                    </span>
+                    <button type="button" onclick="sendCredentialsByEmail()" class="text-[10px] text-sky-300 hover:text-sky-200 underline">
+                        📧 Enviar acesso p/ meu e-mail
+                    </button>
+                </div>
+            </div>
+
+            <!-- Regra do Valor Mínimo -->
+            <div class="bg-emerald-500/15 border border-emerald-400/30 rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs">
+                <span class="font-semibold text-emerald-200">💸 Regra combinada da turma:</span>
+                <span class="font-display font-bold text-emerald-300 text-sm">Presente mínimo: R$ 30,00</span>
             </div>
 
             <!-- Navegação: Meu Desejo vs Caixa Surpresa -->
@@ -257,7 +319,7 @@
                 <div class="mb-4">
                     <h3 class="font-display text-xl sm:text-2xl font-bold text-white">O que você quer ganhar?</h3>
                     <p class="text-xs text-purple-200 mt-0.5">
-                        Cadastre o nome do item, uma foto e o link da loja (Amazon, Mercado Livre, Shopee...) para quem tirar você!
+                        Cadastre um item a partir de <strong class="text-amber-300">R$ 30,00</strong>, com foto e link da loja (Amazon, Mercado Livre, Shopee...) para quem tirar você!
                     </p>
                 </div>
 
@@ -322,7 +384,7 @@
                         Sua Caixa Surpresa está pronta!
                     </h3>
                     <p class="text-xs sm:text-sm text-purple-200 mt-1 max-w-sm">
-                        Ao abrir, o sistema revela seu amigo secreto de forma criptografada e salva no seu acesso.
+                        Ao abrir, o sistema revela seu amigo secreto de forma criptografada e salva apenas no seu ticket privado.
                     </p>
 
                     <div id="mysteryBoxWrapper" onclick="triggerDrawBox()" class="relative cursor-pointer select-none my-4 group box-idle">
@@ -380,7 +442,7 @@
                         </button>
                     </div>
 
-                    <!-- CARICATURA RIDÍCULA -->
+                    <!-- CARICATURA -->
                     <div class="my-3 flex flex-col items-center text-center">
                         <div id="drawnCaricature" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-b from-sky-200 via-amber-100 to-rose-100 border-4 border-purple-900 shadow-inner flex items-center justify-center overflow-hidden p-2 face-wobble"></div>
                         <h3 id="drawnName" class="font-display text-3xl sm:text-4xl font-bold text-purple-950 mt-2.5 tracking-tight">Nome</h3>
@@ -389,9 +451,12 @@
 
                     <!-- CARTÃO DO PRESENTE -->
                     <div class="bg-amber-50 border-2 border-dashed border-amber-400 rounded-2xl p-4 mt-4">
-                        <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
                             <span id="wishBadgeType" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
                                 ✨ Desejo Cadastrado na Lista
+                            </span>
+                            <span class="text-[10px] font-bold text-purple-900 bg-purple-200 px-2 py-0.5 rounded-md">
+                                Mínimo R$ 30,00
                             </span>
                         </div>
 
@@ -428,20 +493,20 @@
 
     <!-- RODAPÉ -->
     <footer class="w-full text-center py-3 px-4 text-[11px] text-purple-300/75 z-10">
-        Protegido com criptografia SHA-256 • Cada participante acessa com seu @usuário
+        Protegido com criptografia SHA-256 • Presente mínimo: R$ 30,00
     </footer>
 
-    <!-- MODAL DE PARTICIPANTES CADASTRADOS -->
+    <!-- MODAL DE PARTICIPANTES & CARICATURAS -->
     <div id="groupModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 z-40">
         <div class="bg-slate-900 border border-white/20 text-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display text-xl font-bold text-amber-300">👥 Turma do Amigo Secreto</h3>
+                <h3 class="font-display text-xl font-bold text-amber-300">👥 Turma do Amigo Secreto (10)</h3>
                 <button type="button" onclick="closeGroupModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
             </div>
             <p class="text-xs text-slate-300 mb-3">
-                Veja quem já criou cadastro na brincadeira (senhas e resultados permanecem ocultos):
+                Caricaturas da galera e status de cadastro (senhas e resultados permanecem ocultos):
             </p>
-            <div id="groupStatusList" class="space-y-2 max-h-72 overflow-y-auto pr-1 mb-4"></div>
+            <div id="groupStatusList" class="space-y-2 max-h-80 overflow-y-auto pr-1 mb-4"></div>
             <button type="button" onclick="closeGroupModal()" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 text-purple-950 text-xs font-bold hover:bg-amber-300 transition">
                 Fechar
             </button>
@@ -462,6 +527,7 @@
         const APP_SALT = "AMIGO_SECRETO_2026_SALT_SECURE_V2";
         const SESSION_KEY = "amigo_secreto_2026_v2_session";
 
+        // Lista oficial de 10 participantes
         const PARTICIPANTS = [
             {
                 id: 'jefferson',
@@ -546,28 +612,6 @@
                 </svg>`
             },
             {
-                id: 'shay',
-                name: 'Shay',
-                nickname: '"A Blogueira Sem Filtro"',
-                fallbackGift: 'Copo térmico estiloso + máscara facial para dia de spa.',
-                fallbackNote: 'Sugestão automática (ela ainda não cadastrou o item oficial).',
-                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
-                    <path d="M44 90 C44 30, 156 30, 156 90 L166 180 L34 180 Z" fill="#4c1d95" stroke="#1e1b4b" stroke-width="4"/>
-                    <ellipse cx="100" cy="108" rx="44" ry="52" fill="#f1c27d" stroke="#1e1b4b" stroke-width="4"/>
-                    <line x1="62" y1="92" x2="50" y2="82" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <line x1="72" y1="88" x2="66" y2="76" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <line x1="138" y1="92" x2="150" y2="82" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <line x1="128" y1="88" x2="134" y2="76" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <circle cx="78" cy="102" r="15" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <circle cx="80" cy="102" r="8" fill="#7c3aed"/><circle cx="77" cy="99" r="3" fill="#ffffff"/>
-                    <circle cx="122" cy="102" r="15" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <circle cx="120" cy="102" r="8" fill="#7c3aed"/><circle cx="117" cy="99" r="3" fill="#ffffff"/>
-                    <circle cx="66" cy="122" r="9" fill="#f43f5e" opacity="0.55"/><circle cx="134" cy="122" r="9" fill="#f43f5e" opacity="0.55"/>
-                    <path d="M90 138 Q100 130 110 138 Q100 144 90 138 Z" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>
-                    <path d="M90 142 Q100 152 110 142 Q100 144 90 142 Z" fill="#e11d48" stroke="#1e1b4b" stroke-width="3"/>
-                </svg>`
-            },
-            {
                 id: 'lais',
                 name: 'Lais',
                 nickname: '"A Sincerona da Turma"',
@@ -609,7 +653,7 @@
                 id: 'pedro',
                 name: 'Pedro',
                 nickname: '"O Rei do Meme & Pix"',
-                fallbackGift: 'Vale-Pix de qualquer valor + uma barra de chocolate gigante.',
+                fallbackGift: 'Vale-Pix de pelo menos R$ 30 + uma barra de chocolate gigante.',
                 fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
                 svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
                     <path d="M54 84 C54 44, 146 44, 146 84 Z" fill="#2563eb" stroke="#1e1b4b" stroke-width="4"/>
@@ -646,18 +690,53 @@
                     <path d="M46 144 C56 120, 92 122, 100 134 C108 122, 144 120, 154 144 C138 156, 112 146, 100 142 C88 146, 62 156, 46 144 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="4"/>
                     <ellipse cx="100" cy="122" rx="13" ry="10" fill="#fb7185" stroke="#1e1b4b" stroke-width="3.5"/>
                 </svg>`
+            },
+            {
+                id: 'karen',
+                name: 'Karen',
+                nickname: '"A Rainha dos Detalhes & Charme"',
+                fallbackGift: 'Necessaire estilosa + kit hidratante / body splash.',
+                fallbackNote: 'Sugestão automática (ela ainda não cadastrou o item oficial).',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <path d="M44 95 C44 32, 156 32, 156 95 L162 176 L38 176 Z" fill="#1f2937" stroke="#1e1b4b" stroke-width="4"/>
+                    <ellipse cx="100" cy="110" rx="45" ry="53" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
+                    <path d="M55 95 C64 56, 136 56, 145 95 Q100 72 55 95 Z" fill="#1f2937"/>
+                    <circle cx="78" cy="105" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="80" cy="105" r="6" fill="#0f766e"/>
+                    <circle cx="122" cy="105" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="120" cy="105" r="6" fill="#0f766e"/>
+                    <polygon points="100,62 84,48 88,68" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>
+                    <polygon points="100,62 116,48 112,68" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>
+                    <path d="M78 138 Q100 158 122 138" stroke="#be123c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'markos',
+                name: 'Markos',
+                nickname: '"O Estrategista do Rolê"',
+                fallbackGift: 'Copo térmico resistente + petiscos ou boné estiloso.',
+                fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <path d="M52 86 C52 44, 148 44, 148 86 Z" fill="#0f172a" stroke="#1e1b4b" stroke-width="4"/>
+                    <rect x="44" y="78" width="112" height="10" rx="5" fill="#10b981" stroke="#1e1b4b" stroke-width="3"/>
+                    <path d="M56 86 C50 142, 64 176, 100 176 C136 176, 150 142, 144 86 Z" fill="#e0ac69" stroke="#1e1b4b" stroke-width="4"/>
+                    <circle cx="78" cy="108" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="81" cy="108" r="5" fill="#1e1b4b"/>
+                    <circle cx="122" cy="108" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="119" cy="108" r="5" fill="#1e1b4b"/>
+                    <path d="M68 134 Q100 124 132 134 L126 158 Q100 168 74 158 Z" fill="#1e293b" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <path d="M84 142 Q100 152 116 142" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                </svg>`
             }
         ];
 
         // Estado em memória
-        let publicList = {}; // Apenas { id: { nome, usuario } } lido de /lista_nomes
-        let currentProfile = null; // Perfil completo do usuário logado
-        let currentSecretTicket = ""; // Ticket SHA-256 para consultar o sorteio privado
+        let publicVitrine = {}; // Lido de /vitrine_publica
+        let currentProfile = null;
+        let currentSecretTicket = "";
+        let currentRawPin = "";
+        let currentRawEmail = "";
         let currentPhotoBase64 = "";
         let soundEnabled = true;
 
         // ============================================================================
-        // CRIPTOGRAFIA SHA-256 NATIVA NO NAVEGADOR (WEB CRYPTO API)
+        // CRIPTOGRAFIA SHA-256 NATIVA NO NAVEGADOR
         // ============================================================================
         async function sha256Hex(message) {
             const msgBuffer = new TextEncoder().encode(message);
@@ -668,6 +747,10 @@
 
         async function hashPassword(username, pin) {
             return await sha256Hex(`${APP_SALT}::PASS::${username}::${pin}`);
+        }
+
+        async function hashEmail(username, email) {
+            return await sha256Hex(`${APP_SALT}::EMAIL::${username}::${email.trim().toLowerCase()}`);
         }
 
         async function generateSecretTicket(username, pin) {
@@ -682,23 +765,23 @@
         }
 
         // ============================================================================
-        // COMUNICAÇÃO SEGURA COM O FIREBASE (SEM LEITURA EM MASSA)
+        // COMUNICAÇÃO COM FIREBASE (/vitrine_publica, /perfis, /sorteio_seguro)
         // ============================================================================
-        async function fetchPublicList() {
+        async function fetchPublicVitrine() {
             try {
                 setCloudStatus('syncing');
-                const res = await fetch(`${DB_ROOT}/lista_nomes.json`);
+                const res = await fetch(`${DB_ROOT}/vitrine_publica.json`);
                 if (!res.ok) throw new Error('Falha de rede');
                 const data = await res.json();
-                publicList = data || {};
+                publicVitrine = data || {};
                 setCloudStatus('online');
                 updateRegisteredCount();
                 populateRegisterDropdown();
-                return publicList;
+                return publicVitrine;
             } catch (err) {
                 console.error(err);
                 setCloudStatus('offline');
-                return publicList;
+                return publicVitrine;
             }
         }
 
@@ -718,18 +801,19 @@
         }
 
         // ============================================================================
-        // AUTENTICAÇÃO (CADASTRO E LOGIN COM HASH SHA-256)
+        // AUTENTICAÇÃO (CADASTRO, LOGIN E REDEFINIÇÃO DE SENHA)
         // ============================================================================
         function switchAuthTab(tab) {
-            const isLogin = tab === 'login';
-            document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-            document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+            document.getElementById('resetForm').classList.toggle('hidden', tab !== 'reset');
 
+            const isLogin = tab === 'login' || tab === 'reset';
             document.getElementById('tabLoginBtn').className = isLogin
                 ? 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-amber-400 text-purple-950 shadow'
                 : 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all text-purple-200 hover:text-white';
 
-            document.getElementById('tabRegisterBtn').className = !isLogin
+            document.getElementById('tabRegisterBtn').className = tab === 'register'
                 ? 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-amber-400 text-purple-950 shadow'
                 : 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all text-purple-200 hover:text-white';
         }
@@ -740,11 +824,12 @@
             select.innerHTML = '<option value="">-- Selecione seu nome --</option>';
 
             PARTICIPANTS.forEach(p => {
-                const alreadyRegistered = !!publicList[p.id];
+                const entry = publicVitrine[p.id];
+                const alreadyRegistered = !!(entry && entry.cadastrado);
                 const opt = document.createElement('option');
                 opt.value = p.id;
                 opt.textContent = alreadyRegistered 
-                    ? `${p.name} (Já cadastrado como ${publicList[p.id].usuario})` 
+                    ? `${p.name} (Já cadastrado${entry.usuario ? ' como ' + entry.usuario : ''})` 
                     : p.name;
                 opt.disabled = alreadyRegistered;
                 select.appendChild(opt);
@@ -757,10 +842,11 @@
             const btn = document.getElementById('registerSubmitBtn');
             const participantId = document.getElementById('regParticipantId').value;
             const username = normalizeHandle(document.getElementById('regUsername').value);
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
             const pin = document.getElementById('regPassword').value.trim();
 
-            if (!participantId || !username) {
-                showToast('Selecione seu nome e digite um @usuário!');
+            if (!participantId || !username || !email) {
+                showToast('Preencha seu nome, @usuário e e-mail!');
                 return;
             }
             if (!/^\d{4}$/.test(pin)) {
@@ -772,14 +858,14 @@
             btn.textContent = '🔒 Criptografando e salvando...';
 
             try {
-                await fetchPublicList();
+                await fetchPublicVitrine();
 
-                if (publicList[participantId]) {
+                if (publicVitrine[participantId] && publicVitrine[participantId].cadastrado) {
                     showToast('Essa pessoa já possui cadastro! Use a aba "Já tenho conta".');
                     return;
                 }
 
-                const handleTaken = Object.values(publicList).some(u => u.usuario === username);
+                const handleTaken = Object.values(publicVitrine).some(u => u && u.usuario === username);
                 if (handleTaken) {
                     showToast(`O usuário ${username} já está em uso! Escolha outro.`);
                     return;
@@ -787,20 +873,21 @@
 
                 const personInfo = PARTICIPANTS.find(p => p.id === participantId);
                 const senhaHash = await hashPassword(username, pin);
+                const emailHash = await hashEmail(username, email);
                 const ticket = await generateSecretTicket(username, pin);
 
+                // Campos obrigatórios pelas regras: nome, usuario, senhaHash, emailHash
                 const newProfile = {
                     id: participantId,
                     nome: personInfo.name,
                     usuario: username,
                     senhaHash: senhaHash,
-                    ticket: ticket,
+                    emailHash: emailHash,
                     wish: null,
                     drawnId: null,
                     createdAt: new Date().toISOString()
                 };
 
-                // 1. Grava perfil privado (protegido pela senhaHash nas regras do Firebase)
                 const resProfile = await fetch(`${DB_ROOT}/perfis/${participantId}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
@@ -808,24 +895,30 @@
                 });
                 if (!resProfile.ok) throw new Error('Falha ao gravar perfil');
 
-                // 2. Grava nome público na lista de controle
-                await fetch(`${DB_ROOT}/lista_nomes/${participantId}.json`, {
+                // Campos obrigatórios em vitrine_publica: nome, cadastrado
+                await fetch(`${DB_ROOT}/vitrine_publica/${participantId}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ nome: personInfo.name, usuario: username })
+                    body: JSON.stringify({
+                        nome: personInfo.name,
+                        usuario: username,
+                        cadastrado: true
+                    })
                 });
 
-                publicList[participantId] = { nome: personInfo.name, usuario: username };
+                publicVitrine[participantId] = { nome: personInfo.name, usuario: username, cadastrado: true };
                 currentProfile = newProfile;
                 currentSecretTicket = ticket;
+                currentRawPin = pin;
+                currentRawEmail = email;
 
                 localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: participantId, senhaHash, ticket }));
                 updateRegisteredCount();
-                showToast(`🎉 Cadastro seguro concluído, ${personInfo.name}!`);
+                showToast(`🎉 Cadastro concluído, ${personInfo.name}!`);
                 enterLoggedArea();
             } catch (err) {
                 console.error(err);
-                showToast('❌ Erro ao criar cadastro. Verifique sua conexão.');
+                showToast('❌ Erro ao criar cadastro. Verifique a conexão com Firebase.');
             } finally {
                 btn.disabled = false;
                 btn.textContent = '✅ CONCLUIR CADASTRO';
@@ -847,9 +940,8 @@
             btn.textContent = '🔑 Verificando...';
 
             try {
-                await fetchPublicList();
-                // Localiza qual ID corresponde ao @usuario informado
-                const entry = Object.entries(publicList).find(([_, val]) => val.usuario === username);
+                await fetchPublicVitrine();
+                const entry = Object.entries(publicVitrine).find(([_, val]) => val && val.usuario === username);
                 if (!entry) {
                     showToast('❌ @usuário não encontrado!');
                     return;
@@ -868,6 +960,7 @@
                 const ticket = await generateSecretTicket(username, pin);
                 currentProfile = profile;
                 currentSecretTicket = ticket;
+                currentRawPin = pin;
 
                 localStorage.setItem(SESSION_KEY, JSON.stringify({ userId, senhaHash: inputHash, ticket }));
                 showToast(`👋 Bem-vindo(a), ${profile.nome}!`);
@@ -881,15 +974,107 @@
             }
         }
 
+        async function handleResetPassword(e) {
+            e.preventDefault();
+            const btn = document.getElementById('resetSubmitBtn');
+            const username = normalizeHandle(document.getElementById('resetUsername').value);
+            const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+            const newPin = document.getElementById('resetNewPassword').value.trim();
+
+            if (!username || !email || !/^\d{4}$/.test(newPin)) {
+                showToast('Preencha @usuário, e-mail e o novo PIN de 4 dígitos.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '🔄 Validando e-mail...';
+
+            try {
+                await fetchPublicVitrine();
+                const entry = Object.entries(publicVitrine).find(([_, val]) => val && val.usuario === username);
+                if (!entry) {
+                    showToast('❌ @usuário não encontrado!');
+                    return;
+                }
+
+                const [userId] = entry;
+                const res = await fetch(`${DB_ROOT}/perfis/${userId}.json`);
+                const profile = await res.json();
+
+                const checkEmailHash = await hashEmail(username, email);
+                if (!profile || profile.emailHash !== checkEmailHash) {
+                    showToast('❌ O e-mail não confere com o cadastrado!');
+                    return;
+                }
+
+                const newSenhaHash = await hashPassword(username, newPin);
+                const newTicket = await generateSecretTicket(username, newPin);
+
+                // Se já tinha sorteado antes, migra o resultado para o novo ticket
+                if (profile.drawnId) {
+                    await fetch(`${DB_ROOT}/sorteio_seguro/${newTicket}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(profile.drawnId)
+                    });
+                }
+
+                // A regra do Firebase permite escrita se emailHash bater com o existente
+                const updatedProfile = {
+                    ...profile,
+                    senhaHash: newSenhaHash
+                };
+
+                const updateRes = await fetch(`${DB_ROOT}/perfis/${userId}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedProfile)
+                });
+                if (!updateRes.ok) throw new Error('Falha ao redefinir senha');
+
+                currentProfile = updatedProfile;
+                currentSecretTicket = newTicket;
+                currentRawPin = newPin;
+                currentRawEmail = email;
+
+                localStorage.setItem(SESSION_KEY, JSON.stringify({ userId, senhaHash: newSenhaHash, ticket: newTicket }));
+                showToast('✅ Senha redefinida com sucesso!');
+                enterLoggedArea();
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Erro ao redefinir senha.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🔄 SALVAR NOVA SENHA E ENTRAR';
+            }
+        }
+
+        function sendCredentialsByEmail() {
+            if (!currentProfile) return;
+            const subject = encodeURIComponent('Meu Acesso - Amigo Secreto 2026');
+            const pinInfo = currentRawPin ? currentRawPin : '(o código de 4 dígitos que você criou)';
+            const body = encodeURIComponent(
+                `Olá ${currentProfile.nome}!\n\n` +
+                `Seus dados de acesso ao Amigo Secreto 2026:\n` +
+                `• Usuário: ${currentProfile.usuario}\n` +
+                `• Senha provisória: ${pinInfo}\n` +
+                `• Link do App: ${window.location.href}\n`
+            );
+            const to = currentRawEmail ? encodeURIComponent(currentRawEmail) : '';
+            window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+        }
+
         function logoutUser() {
             currentProfile = null;
             currentSecretTicket = "";
+            currentRawPin = "";
             localStorage.removeItem(SESSION_KEY);
             document.getElementById('appSection').classList.add('hidden');
             document.getElementById('logoutBtn').classList.add('hidden');
             document.getElementById('authSection').classList.remove('hidden');
             document.getElementById('loginPassword').value = '';
-            fetchPublicList();
+            switchAuthTab('login');
+            fetchPublicVitrine();
         }
 
         // ============================================================================
@@ -1018,7 +1203,6 @@
                     updatedAt: new Date().toISOString()
                 };
 
-                // Reenvia senhaHash junto no PUT para satisfazer a regra de segurança do Firebase
                 const updatedProfile = {
                     ...currentProfile,
                     wish: wishObj
@@ -1043,48 +1227,70 @@
         }
 
         // ============================================================================
-        // SORTEIO CRIPTOGRAFADO (TICKET ÚNICO POR PARTICIPANTE)
+        // SORTEIO INDIVIDUAL BLINDADO POR $secretTicket (SEM EXPOR CICLO NA RAIZ)
         // ============================================================================
         async function getOrCreateMyTarget() {
-            // 1. Tenta ler pelo ticket exclusivo do usuário logado
+            // 1. Consulta apenas o próprio $secretTicket
             const ticketRes = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`);
             const existingTarget = await ticketRes.json();
             if (existingTarget) return existingTarget;
 
-            // 2. Se ainda não existe sorteio criado, gera o ciclo fechado para os 9 participantes
-            // Busca todos os tickets dos perfis já cadastrados (ou cria placeholders para quem ainda não cadastrou)
-            const ids = PARTICIPANTS.map(p => p.id);
-            for (let i = ids.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [ids[i], ids[j]] = [ids[j], ids[i]];
+            // 2. Verifica na vitrine pública quem já foi sorteado por alguém
+            await fetchPublicVitrine();
+            const alreadyTakenIds = Object.values(publicVitrine)
+                .map(v => v && v.sorteadoPorAlguem)
+                .filter(Boolean);
+
+            // Candidatos disponíveis (não pode tirar a si mesmo nem quem já foi tirado)
+            let candidates = PARTICIPANTS
+                .map(p => p.id)
+                .filter(id => id !== currentProfile.id && !alreadyTakenIds.includes(id));
+
+            // Proteção contra deadlock no penúltimo participante:
+            // Se sobrarem exatamente 2 pessoas e uma delas ainda não sorteou, evita deixar a última presa consigo mesma
+            const unpickedSelf = PARTICIPANTS.filter(p => !alreadyTakenIds.includes(p.id));
+            if (candidates.length === 2 && unpickedSelf.length === 2) {
+                const otherUnpicked = unpickedSelf.find(p => p.id !== currentProfile.id);
+                if (otherUnpicked && candidates.includes(otherUnpicked.id)) {
+                    candidates = [otherUnpicked.id];
+                }
             }
 
-            // Ciclo fechado: ids[0] -> ids[1] -> ... -> ids[8] -> ids[0]
-            const cycleById = {};
-            for (let i = 0; i < ids.length; i++) {
-                cycleById[ids[i]] = ids[(i + 1) % ids.length];
+            if (candidates.length === 0) {
+                candidates = PARTICIPANTS.map(p => p.id).filter(id => id !== currentProfile.id);
             }
 
-            // Grava o ticket do usuário atual e o mapa do ciclo (protegido contra sobrescrita)
-            const myTargetId = cycleById[currentProfile.id];
-            const payload = {
-                [currentSecretTicket]: myTargetId,
-                _ciclo_ids: cycleById
-            };
+            const chosenId = candidates[Math.floor(Math.random() * candidates.length)];
 
-            const writeRes = await fetch(`${DB_ROOT}/sorteio_seguro.json`, {
+            // Grava exclusivamente no nó /sorteio_seguro/$secretTicket
+            const writeTicketRes = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(chosenId)
             });
 
-            // Caso outra pessoa tenha criado milissegundos antes, lê do _ciclo_ids oficial
-            if (!writeRes.ok) {
-                const fallbackCycleRes = await fetch(`${DB_ROOT}/sorteio_seguro/_ciclo_ids/${currentProfile.id}.json`);
-                return await fallbackCycleRes.json();
+            if (!writeTicketRes.ok) {
+                const retryRes = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`);
+                return await retryRes.json();
             }
 
-            return myTargetId;
+            // Marca na vitrine pública apenas qual ID já recebeu um amigo secreto (sem revelar quem tirou)
+            const currentVitrineEntry = publicVitrine[currentProfile.id] || {
+                nome: currentProfile.nome,
+                usuario: currentProfile.usuario,
+                cadastrado: true
+            };
+            await fetch(`${DB_ROOT}/vitrine_publica/${currentProfile.id}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    ...currentVitrineEntry,
+                    cadastrado: true,
+                    sorteadoPorAlguem: chosenId
+                })
+            });
+
+            return chosenId;
         }
 
         function updateDrawStatusUI() {
@@ -1168,7 +1374,6 @@
             document.getElementById('drawnName').textContent = targetMeta.name;
             document.getElementById('drawnNickname').textContent = targetMeta.nickname;
 
-            // Busca o desejo do amigo sorteado diretamente pelo ID dele
             let targetWish = null;
             try {
                 const res = await fetch(`${DB_ROOT}/perfis/${targetId}/wish.json`);
@@ -1220,7 +1425,7 @@
 
             const msg = `🤫🎁 *MEU AMIGO SECRETO 2026 (SEGREDO!)*\n\n` +
                         `👤 *Tirei:* ${targetMeta.name} ${targetMeta.nickname}\n` +
-                        `🛍️ *Presente desejado:* ${wishTitle}${linkText}`;
+                        `🛍️ *Presente desejado (mín. R$ 30):* ${wishTitle}${linkText}`;
 
             const temp = document.createElement('textarea');
             temp.value = msg;
@@ -1238,29 +1443,36 @@
         }
 
         // ============================================================================
-        // MODAL DE PARTICIPANTES E NOTIFICAÇÕES
+        // MODAL DE PARTICIPANTES & CARICATURAS
         // ============================================================================
         function updateRegisteredCount() {
-            const count = Object.keys(publicList || {}).length;
+            const count = Object.values(publicVitrine || {}).filter(v => v && v.cadastrado).length;
             document.getElementById('registeredBadge').textContent = `${count} / ${PARTICIPANTS.length}`;
         }
 
         async function openGroupModal() {
-            await fetchPublicList();
+            await fetchPublicVitrine();
             const list = document.getElementById('groupStatusList');
             list.innerHTML = '';
 
             PARTICIPANTS.forEach(p => {
-                const u = publicList[p.id];
+                const u = publicVitrine[p.id];
+                const isReg = !!(u && u.cadastrado);
                 const row = document.createElement('div');
-                row.className = 'p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2';
+                row.className = 'p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3';
                 row.innerHTML = `
-                    <div>
-                        <p class="text-sm font-bold text-white">${p.name}</p>
-                        <p class="text-[11px] text-amber-300">${u ? u.usuario : 'Aguardando cadastro'}</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-amber-200 border border-white/40 overflow-hidden flex-shrink-0 p-0.5">
+                            ${p.svg}
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-white leading-tight">${p.name}</p>
+                            <p class="text-[10px] text-purple-200">${p.nickname}</p>
+                            <p class="text-[11px] text-amber-300 mt-0.5">${isReg ? (u.usuario || 'Cadastrado') : 'Aguardando cadastro'}</p>
+                        </div>
                     </div>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${u ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-300'}">
-                        ${u ? '✅ Cadastrado' : '⏳ Pendente'}
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg flex-shrink-0 ${isReg ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-300'}">
+                        ${isReg ? '✅ Ativo' : '⏳ Pendente'}
                     </span>
                 `;
                 list.appendChild(row);
@@ -1397,7 +1609,7 @@
         // ============================================================================
         window.addEventListener('DOMContentLoaded', async () => {
             populateRegisterDropdown();
-            await fetchPublicList();
+            await fetchPublicVitrine();
 
             try {
                 const savedSession = localStorage.getItem(SESSION_KEY);
@@ -1416,4 +1628,3 @@
     </script>
 </body>
 </html>
-```
