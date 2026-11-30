@@ -117,7 +117,7 @@
             <button type="button" onclick="openGroupModal()" 
                 class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition active:scale-95">
                 <span>👥</span>
-                <span id="registeredBadge">0 / 10</span>
+                <span id="registeredBadge">0 / 11</span>
             </button>
             <!-- Botão Sair -->
             <button type="button" id="logoutBtn" onclick="logoutUser()" 
@@ -500,7 +500,7 @@
     <div id="groupModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 z-40">
         <div class="bg-slate-900 border border-white/20 text-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display text-xl font-bold text-amber-300">👥 Turma do Amigo Secreto (10)</h3>
+                <h3 class="font-display text-xl font-bold text-amber-300">👥 Turma do Amigo Secreto</h3>
                 <button type="button" onclick="closeGroupModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
             </div>
             <p class="text-xs text-slate-300 mb-3">
@@ -527,7 +527,7 @@
         const APP_SALT = "AMIGO_SECRETO_2026_SALT_SECURE_V2";
         const SESSION_KEY = "amigo_secreto_2026_v2_session";
 
-        // Lista oficial de 10 participantes
+        // Lista oficial de participantes
         const PARTICIPANTS = [
             {
                 id: 'jefferson',
@@ -723,11 +723,28 @@
                     <path d="M68 134 Q100 124 132 134 L126 158 Q100 168 74 158 Z" fill="#1e293b" stroke="#1e1b4b" stroke-width="3.5"/>
                     <path d="M84 142 Q100 152 116 142" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
                 </svg>`
+            },
+            {
+                id: 'calaca',
+                name: 'Calaça',
+                nickname: '"O Engenheiro & Mestre da Obra"',
+                fallbackGift: 'Kit churrasco / petiscos ou camisa estilosa (mín. R$ 30).',
+                fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <path d="M52 76 C52 38, 148 38, 148 76 Z" fill="#facc15" stroke="#1e1b4b" stroke-width="4"/>
+                    <rect x="44" y="70" width="112" height="10" rx="5" fill="#eab308" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <ellipse cx="100" cy="112" rx="48" ry="54" fill="#f1c27d" stroke="#1e1b4b" stroke-width="4"/>
+                    <rect x="60" y="96" width="34" height="22" rx="6" fill="#e0f2fe" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <rect x="106" y="96" width="34" height="22" rx="6" fill="#e0f2fe" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <line x1="94" y1="106" x2="106" y2="106" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <circle cx="77" cy="107" r="4.5" fill="#1e1b4b"/><circle cx="123" cy="107" r="4.5" fill="#1e1b4b"/>
+                    <path d="M74 142 Q100 162 126 142" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>`
             }
         ];
 
         // Estado em memória
-        let publicVitrine = {}; // Lido de /vitrine_publica
+        let publicVitrine = {};
         let currentProfile = null;
         let currentSecretTicket = "";
         let currentRawPin = "";
@@ -876,7 +893,6 @@
                 const emailHash = await hashEmail(username, email);
                 const ticket = await generateSecretTicket(username, pin);
 
-                // Campos obrigatórios pelas regras: nome, usuario, senhaHash, emailHash
                 const newProfile = {
                     id: participantId,
                     nome: personInfo.name,
@@ -895,7 +911,6 @@
                 });
                 if (!resProfile.ok) throw new Error('Falha ao gravar perfil');
 
-                // Campos obrigatórios em vitrine_publica: nome, cadastrado
                 await fetch(`${DB_ROOT}/vitrine_publica/${participantId}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
@@ -1010,7 +1025,6 @@
                 const newSenhaHash = await hashPassword(username, newPin);
                 const newTicket = await generateSecretTicket(username, newPin);
 
-                // Se já tinha sorteado antes, migra o resultado para o novo ticket
                 if (profile.drawnId) {
                     await fetch(`${DB_ROOT}/sorteio_seguro/${newTicket}.json`, {
                         method: 'PUT',
@@ -1019,7 +1033,6 @@
                     });
                 }
 
-                // A regra do Firebase permite escrita se emailHash bater com o existente
                 const updatedProfile = {
                     ...profile,
                     senhaHash: newSenhaHash
@@ -1227,27 +1240,27 @@
         }
 
         // ============================================================================
-        // SORTEIO INDIVIDUAL BLINDADO POR $secretTicket (SEM EXPOR CICLO NA RAIZ)
+        // SORTEIO INDIVIDUAL BLINDADO POR $secretTicket + BOOLEANO EM sorteados_marcados
         // ============================================================================
         async function getOrCreateMyTarget() {
-            // 1. Consulta apenas o próprio $secretTicket
             const ticketRes = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`);
             const existingTarget = await ticketRes.json();
             if (existingTarget) return existingTarget;
 
-            // 2. Verifica na vitrine pública quem já foi sorteado por alguém
-            await fetchPublicVitrine();
-            const alreadyTakenIds = Object.values(publicVitrine)
-                .map(v => v && v.sorteadoPorAlguem)
-                .filter(Boolean);
+            let takenMap = {};
+            try {
+                const takenRes = await fetch(`${DB_ROOT}/sorteados_marcados.json`);
+                if (takenRes.ok) takenMap = (await takenRes.json()) || {};
+            } catch (e) {}
 
-            // Candidatos disponíveis (não pode tirar a si mesmo nem quem já foi tirado)
+            const alreadyTakenIds = Object.entries(takenMap)
+                .filter(([_, val]) => val === true)
+                .map(([id]) => id);
+
             let candidates = PARTICIPANTS
                 .map(p => p.id)
                 .filter(id => id !== currentProfile.id && !alreadyTakenIds.includes(id));
 
-            // Proteção contra deadlock no penúltimo participante:
-            // Se sobrarem exatamente 2 pessoas e uma delas ainda não sorteou, evita deixar a última presa consigo mesma
             const unpickedSelf = PARTICIPANTS.filter(p => !alreadyTakenIds.includes(p.id));
             if (candidates.length === 2 && unpickedSelf.length === 2) {
                 const otherUnpicked = unpickedSelf.find(p => p.id !== currentProfile.id);
@@ -1262,7 +1275,6 @@
 
             const chosenId = candidates[Math.floor(Math.random() * candidates.length)];
 
-            // Grava exclusivamente no nó /sorteio_seguro/$secretTicket
             const writeTicketRes = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
@@ -1274,20 +1286,11 @@
                 return await retryRes.json();
             }
 
-            // Marca na vitrine pública apenas qual ID já recebeu um amigo secreto (sem revelar quem tirou)
-            const currentVitrineEntry = publicVitrine[currentProfile.id] || {
-                nome: currentProfile.nome,
-                usuario: currentProfile.usuario,
-                cadastrado: true
-            };
-            await fetch(`${DB_ROOT}/vitrine_publica/${currentProfile.id}.json`, {
+            // Marca apenas booleano true no ID sorteado, sem vincular a quem sorteou
+            await fetch(`${DB_ROOT}/sorteados_marcados/${chosenId}.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    ...currentVitrineEntry,
-                    cadastrado: true,
-                    sorteadoPorAlguem: chosenId
-                })
+                body: JSON.stringify(true)
             });
 
             return chosenId;
