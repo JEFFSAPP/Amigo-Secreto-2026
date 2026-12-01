@@ -117,7 +117,7 @@
             <button type="button" onclick="openGroupModal()" 
                 class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition active:scale-95">
                 <span>👥</span>
-                <span id="registeredBadge">0 / 11</span>
+                <span id="registeredBadge">0 / 12</span>
             </button>
             <!-- Botão Sair -->
             <button type="button" id="logoutBtn" onclick="logoutUser()" 
@@ -444,7 +444,7 @@
 
                     <!-- CARICATURA -->
                     <div class="my-3 flex flex-col items-center text-center">
-                        <div id="drawnCaricature" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-b from-sky-200 via-amber-100 to-rose-100 border-4 border-purple-900 shadow-inner flex items-center justify-center overflow-hidden p-2 face-wobble"></div>
+                        <div id="drawnCaricature" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-b from-sky-200 via-amber-100 to-rose-100 border-4 border-purple-900 shadow-inner flex items-center justify-center overflow-hidden p-1 face-wobble"></div>
                         <h3 id="drawnName" class="font-display text-3xl sm:text-4xl font-bold text-purple-950 mt-2.5 tracking-tight">Nome</h3>
                         <span id="drawnNickname" class="inline-block mt-1 px-3 py-0.5 rounded-lg bg-amber-300 text-amber-950 text-xs font-bold transform -rotate-1">"Apelido"</span>
                     </div>
@@ -519,18 +519,20 @@
     </div>
 
     <!-- =========================================================================
-         JAVASCRIPT: CRIPTOGRAFIA SHA-256 + FIREBASE BLINDADO (amigo_secreto_v2)
+         JAVASCRIPT: CRIPTOGRAFIA SHA-256 + FIREBASE BLINDADO + AVATARES GITHUB
          ========================================================================= -->
     <script>
         const FIREBASE_DB_URL = "https://amigo-secreto-2026-666f0-default-rtdb.firebaseio.com";
         const DB_ROOT = `${FIREBASE_DB_URL}/amigo_secreto_v2`;
+        const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/JEFFSAPP/Amigo-Secreto-2026/main";
         const APP_SALT = "AMIGO_SECRETO_2026_SALT_SECURE_V2";
         const SESSION_KEY = "amigo_secreto_2026_v2_session";
 
-        // Lista oficial de participantes
+        // Lista oficial alinhada aos nomes de arquivo no GitHub (.webp)
         const PARTICIPANTS = [
             {
                 id: 'jefferson',
+                fileName: 'jefferson.webp',
                 name: 'Jefferson',
                 nickname: '"O Fiscal do EPI & Rei do Café"',
                 fallbackGift: 'Caneca gigante escrita "Isso poderia ter sido um e-mail" + café extra-forte.',
@@ -554,6 +556,7 @@
             },
             {
                 id: 'katia',
+                fileName: 'katia.webp',
                 name: 'Katia',
                 nickname: '"A Rainha do Drama & Doce"',
                 fallbackGift: 'Caixa de bombons gourmet (sem passas!) + vale-massagem de 15 minutos.',
@@ -575,25 +578,59 @@
                 </svg>`
             },
             {
-                id: 'lucas',
-                name: 'Lucas',
-                nickname: '"O Soneca Profissional"',
-                fallbackGift: 'Travesseiro de pescoço para cochilos estratégicos + meias coloridas.',
+                id: 'luciana',
+                fileName: 'luciana.webp',
+                name: 'Luciana',
+                nickname: '"A Estrela da Turma"',
+                fallbackGift: 'Kit mimo especial ou presente a partir de R$ 30,00.',
+                fallbackNote: 'Sugestão automática (ela ainda não cadastrou o item oficial).',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="108" r="50" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
+                    <path d="M50 100 C50 45, 150 45, 150 100 L158 175 L42 175 Z" fill="#7e22ce" stroke="#1e1b4b" stroke-width="4"/>
+                    <circle cx="100" cy="110" r="46" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
+                    <circle cx="80" cy="106" r="13" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="80" cy="106" r="5" fill="#1e1b4b"/>
+                    <circle cx="120" cy="106" r="13" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="120" cy="106" r="5" fill="#1e1b4b"/>
+                    <path d="M78 140 Q100 158 122 140" stroke="#be185d" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'jose',
+                fileName: 'jose.webp',
+                name: 'Seu José',
+                nickname: '"O Engenheiro & Mestre da Obra"',
+                fallbackGift: 'Kit churrasco / petiscos ou camisa estilosa (mín. R$ 30).',
                 fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
                 svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
-                    <rect x="58" y="45" width="84" height="132" rx="42" fill="#f1c27d" stroke="#1e1b4b" stroke-width="4"/>
-                    <path d="M72 52 L65 16 L92 42 L105 10 L118 42 L140 20 L128 54 Z" fill="#1e1b4b"/>
-                    <circle cx="80" cy="102" r="15" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <path d="M68 102 Q80 112 92 102" stroke="#1e1b4b" stroke-width="3.5" fill="none"/>
-                    <circle cx="122" cy="100" r="17" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <circle cx="122" cy="100" r="4" fill="#1e1b4b"/>
-                    <polygon points="100,104 88,132 110,130" fill="#e0ac69" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <ellipse cx="102" cy="152" rx="14" ry="16" fill="#450a0a" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <path d="M110 162 Q115 178 108 184 Q102 178 106 164 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                    <path d="M52 76 C52 38, 148 38, 148 76 Z" fill="#facc15" stroke="#1e1b4b" stroke-width="4"/>
+                    <rect x="44" y="70" width="112" height="10" rx="5" fill="#eab308" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <ellipse cx="100" cy="112" rx="48" ry="54" fill="#f1c27d" stroke="#1e1b4b" stroke-width="4"/>
+                    <rect x="60" y="96" width="34" height="22" rx="6" fill="#e0f2fe" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <rect x="106" y="96" width="34" height="22" rx="6" fill="#e0f2fe" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <line x1="94" y1="106" x2="106" y2="106" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <circle cx="77" cy="107" r="4.5" fill="#1e1b4b"/><circle cx="123" cy="107" r="4.5" fill="#1e1b4b"/>
+                    <path d="M74 142 Q100 162 126 142" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'markus',
+                fileName: 'markus.webp',
+                name: 'Markus',
+                nickname: '"O Estrategista do Rolê"',
+                fallbackGift: 'Copo térmico resistente + petiscos ou boné estiloso.',
+                fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <path d="M52 86 C52 44, 148 44, 148 86 Z" fill="#0f172a" stroke="#1e1b4b" stroke-width="4"/>
+                    <rect x="44" y="78" width="112" height="10" rx="5" fill="#10b981" stroke="#1e1b4b" stroke-width="3"/>
+                    <path d="M56 86 C50 142, 64 176, 100 176 C136 176, 150 142, 144 86 Z" fill="#e0ac69" stroke="#1e1b4b" stroke-width="4"/>
+                    <circle cx="78" cy="108" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="81" cy="108" r="5" fill="#1e1b4b"/>
+                    <circle cx="122" cy="108" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="119" cy="108" r="5" fill="#1e1b4b"/>
+                    <path d="M68 134 Q100 124 132 134 L126 158 Q100 168 74 158 Z" fill="#1e293b" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <path d="M84 142 Q100 152 116 142" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
                 </svg>`
             },
             {
                 id: 'andre',
+                fileName: 'andre.webp',
                 name: 'André',
                 nickname: '"O Coach do Churrasco"',
                 fallbackGift: 'Kit pegador/espeto de churrasco + avental "O Churrasqueiro Oficial".',
@@ -612,45 +649,26 @@
                 </svg>`
             },
             {
-                id: 'lais',
-                name: 'Lais',
-                nickname: '"A Sincerona da Turma"',
-                fallbackGift: 'Camiseta ou ecobag engraçada + kit de chocolates finos.',
+                id: 'karen',
+                fileName: 'karen.webp',
+                name: 'Karen',
+                nickname: '"A Rainha dos Detalhes & Charme"',
+                fallbackGift: 'Necessaire estilosa + kit hidratante / body splash.',
                 fallbackNote: 'Sugestão automática (ela ainda não cadastrou o item oficial).',
                 svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
-                    <circle cx="48" cy="56" r="26" fill="#1e1b4b"/><circle cx="152" cy="56" r="26" fill="#1e1b4b"/>
-                    <circle cx="100" cy="110" r="52" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
-                    <path d="M52 92 C58 55, 142 55, 148 92 L132 82 L116 92 L100 80 L84 92 L68 82 Z" fill="#1e1b4b"/>
-                    <path d="M64 94 Q78 82 90 94" stroke="#1e1b4b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                    <line x1="110" y1="96" x2="136" y2="96" stroke="#1e1b4b" stroke-width="4.5" stroke-linecap="round"/>
-                    <circle cx="78" cy="108" r="13" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="84" cy="108" r="5" fill="#1e1b4b"/>
-                    <circle cx="122" cy="108" r="13" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="128" cy="108" r="5" fill="#1e1b4b"/>
-                    <path d="M76 142 Q102 136 126 144" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
-                    <path d="M104 141 C104 160, 120 160, 118 142" fill="#fb7185" stroke="#1e1b4b" stroke-width="3"/>
-                </svg>`
-            },
-            {
-                id: 'sofia',
-                name: 'Sofia',
-                nickname: '"A Energia 220 Volts"',
-                fallbackGift: 'Fones de ouvido divertidos ou luminária criativa para o quarto.',
-                fallbackNote: 'Sugestão automática (ela ainda não cadastrou o item oficial).',
-                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
-                    <path d="M46 86 Q10 60 18 115 Q35 110 48 102" fill="#d97706" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <path d="M154 86 Q190 60 182 115 Q165 110 152 102" fill="#d97706" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <circle cx="100" cy="112" r="48" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
-                    <path d="M52 104 C52 54, 148 54, 148 104 Q100 76 52 104 Z" fill="#d97706" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <circle cx="68" cy="122" r="2.5" fill="#b45309"/><circle cx="75" cy="126" r="2.5" fill="#b45309"/><circle cx="63" cy="128" r="2.5" fill="#b45309"/>
-                    <circle cx="132" cy="122" r="2.5" fill="#b45309"/><circle cx="125" cy="126" r="2.5" fill="#b45309"/><circle cx="137" cy="128" r="2.5" fill="#b45309"/>
-                    <circle cx="80" cy="106" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="80" cy="106" r="6" fill="#0284c7"/>
-                    <circle cx="120" cy="106" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="120" cy="106" r="6" fill="#0284c7"/>
-                    <path d="M68 132 Q100 172 132 132 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <line x1="72" y1="142" x2="128" y2="142" stroke="#ec4899" stroke-width="3"/>
-                    <rect x="86" y="139" width="6" height="6" fill="#06b6d4"/><rect x="97" y="139" width="6" height="6" fill="#eab308"/><rect x="108" y="139" width="6" height="6" fill="#8b5cf6"/>
+                    <path d="M44 95 C44 32, 156 32, 156 95 L162 176 L38 176 Z" fill="#1f2937" stroke="#1e1b4b" stroke-width="4"/>
+                    <ellipse cx="100" cy="110" rx="45" ry="53" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
+                    <path d="M55 95 C64 56, 136 56, 145 95 Q100 72 55 95 Z" fill="#1f2937"/>
+                    <circle cx="78" cy="105" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="80" cy="105" r="6" fill="#0f766e"/>
+                    <circle cx="122" cy="105" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="120" cy="105" r="6" fill="#0f766e"/>
+                    <polygon points="100,62 84,48 88,68" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>
+                    <polygon points="100,62 116,48 112,68" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>
+                    <path d="M78 138 Q100 158 122 138" stroke="#be123c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
                 </svg>`
             },
             {
                 id: 'pedro',
+                fileName: 'pedro.webp',
                 name: 'Pedro',
                 nickname: '"O Rei do Meme & Pix"',
                 fallbackGift: 'Vale-Pix de pelo menos R$ 30 + uma barra de chocolate gigante.',
@@ -671,8 +689,47 @@
                 </svg>`
             },
             {
-                id: 'seu_edmilson',
-                name: 'Seu Edmilson',
+                id: 'lucas',
+                fileName: 'lucas.webp',
+                name: 'Lucas',
+                nickname: '"O Soneca Profissional"',
+                fallbackGift: 'Travesseiro de pescoço para cochilos estratégicos + meias coloridas.',
+                fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <rect x="58" y="45" width="84" height="132" rx="42" fill="#f1c27d" stroke="#1e1b4b" stroke-width="4"/>
+                    <path d="M72 52 L65 16 L92 42 L105 10 L118 42 L140 20 L128 54 Z" fill="#1e1b4b"/>
+                    <circle cx="80" cy="102" r="15" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <path d="M68 102 Q80 112 92 102" stroke="#1e1b4b" stroke-width="3.5" fill="none"/>
+                    <circle cx="122" cy="100" r="17" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <circle cx="122" cy="100" r="4" fill="#1e1b4b"/>
+                    <polygon points="100,104 88,132 110,130" fill="#e0ac69" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <ellipse cx="102" cy="152" rx="14" ry="16" fill="#450a0a" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <path d="M110 162 Q115 178 108 184 Q102 178 106 164 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 'lais',
+                fileName: 'lais.webp',
+                name: 'Lais',
+                nickname: '"A Sincerona da Turma"',
+                fallbackGift: 'Camiseta ou ecobag engraçada + kit de chocolates finos.',
+                fallbackNote: 'Sugestão automática (ela ainda não cadastrou o item oficial).',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="48" cy="56" r="26" fill="#1e1b4b"/><circle cx="152" cy="56" r="26" fill="#1e1b4b"/>
+                    <circle cx="100" cy="110" r="52" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
+                    <path d="M52 92 C58 55, 142 55, 148 92 L132 82 L116 92 L100 80 L84 92 L68 82 Z" fill="#1e1b4b"/>
+                    <path d="M64 94 Q78 82 90 94" stroke="#1e1b4b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                    <line x1="110" y1="96" x2="136" y2="96" stroke="#1e1b4b" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="78" cy="108" r="13" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="84" cy="108" r="5" fill="#1e1b4b"/>
+                    <circle cx="122" cy="108" r="13" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="128" cy="108" r="5" fill="#1e1b4b"/>
+                    <path d="M76 142 Q102 136 126 144" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M104 141 C104 160, 120 160, 118 142" fill="#fb7185" stroke="#1e1b4b" stroke-width="3"/>
+                </svg>`
+            },
+            {
+                id: 'edmilson',
+                fileName: 'edmilson.webp',
+                name: 'Edmilson',
                 nickname: '"A Lenda Viva & Conselheiro"',
                 fallbackGift: 'Par de chinelos super confortáveis + kit petiscos / doce tradicional.',
                 fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
@@ -692,56 +749,36 @@
                 </svg>`
             },
             {
-                id: 'karen',
-                name: 'Karen',
-                nickname: '"A Rainha dos Detalhes & Charme"',
-                fallbackGift: 'Necessaire estilosa + kit hidratante / body splash.',
+                id: 'sophia',
+                fileName: 'sophia.webp',
+                name: 'Sophia',
+                nickname: '"A Energia 220 Volts"',
+                fallbackGift: 'Fones de ouvido divertidos ou luminária criativa para o quarto.',
                 fallbackNote: 'Sugestão automática (ela ainda não cadastrou o item oficial).',
                 svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
-                    <path d="M44 95 C44 32, 156 32, 156 95 L162 176 L38 176 Z" fill="#1f2937" stroke="#1e1b4b" stroke-width="4"/>
-                    <ellipse cx="100" cy="110" rx="45" ry="53" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
-                    <path d="M55 95 C64 56, 136 56, 145 95 Q100 72 55 95 Z" fill="#1f2937"/>
-                    <circle cx="78" cy="105" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="80" cy="105" r="6" fill="#0f766e"/>
-                    <circle cx="122" cy="105" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="120" cy="105" r="6" fill="#0f766e"/>
-                    <polygon points="100,62 84,48 88,68" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>
-                    <polygon points="100,62 116,48 112,68" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>
-                    <path d="M78 138 Q100 158 122 138" stroke="#be123c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                </svg>`
-            },
-            {
-                id: 'markos',
-                name: 'Markos',
-                nickname: '"O Estrategista do Rolê"',
-                fallbackGift: 'Copo térmico resistente + petiscos ou boné estiloso.',
-                fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
-                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
-                    <path d="M52 86 C52 44, 148 44, 148 86 Z" fill="#0f172a" stroke="#1e1b4b" stroke-width="4"/>
-                    <rect x="44" y="78" width="112" height="10" rx="5" fill="#10b981" stroke="#1e1b4b" stroke-width="3"/>
-                    <path d="M56 86 C50 142, 64 176, 100 176 C136 176, 150 142, 144 86 Z" fill="#e0ac69" stroke="#1e1b4b" stroke-width="4"/>
-                    <circle cx="78" cy="108" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="81" cy="108" r="5" fill="#1e1b4b"/>
-                    <circle cx="122" cy="108" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="119" cy="108" r="5" fill="#1e1b4b"/>
-                    <path d="M68 134 Q100 124 132 134 L126 158 Q100 168 74 158 Z" fill="#1e293b" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <path d="M84 142 Q100 152 116 142" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                </svg>`
-            },
-            {
-                id: 'calaca',
-                name: 'Calaça',
-                nickname: '"O Engenheiro & Mestre da Obra"',
-                fallbackGift: 'Kit churrasco / petiscos ou camisa estilosa (mín. R$ 30).',
-                fallbackNote: 'Sugestão automática (ele ainda não cadastrou o item oficial).',
-                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
-                    <path d="M52 76 C52 38, 148 38, 148 76 Z" fill="#facc15" stroke="#1e1b4b" stroke-width="4"/>
-                    <rect x="44" y="70" width="112" height="10" rx="5" fill="#eab308" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <ellipse cx="100" cy="112" rx="48" ry="54" fill="#f1c27d" stroke="#1e1b4b" stroke-width="4"/>
-                    <rect x="60" y="96" width="34" height="22" rx="6" fill="#e0f2fe" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <rect x="106" y="96" width="34" height="22" rx="6" fill="#e0f2fe" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <line x1="94" y1="106" x2="106" y2="106" stroke="#1e1b4b" stroke-width="3.5"/>
-                    <circle cx="77" cy="107" r="4.5" fill="#1e1b4b"/><circle cx="123" cy="107" r="4.5" fill="#1e1b4b"/>
-                    <path d="M74 142 Q100 162 126 142" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M46 86 Q10 60 18 115 Q35 110 48 102" fill="#d97706" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <path d="M154 86 Q190 60 182 115 Q165 110 152 102" fill="#d97706" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <circle cx="100" cy="112" r="48" fill="#ffdbac" stroke="#1e1b4b" stroke-width="4"/>
+                    <path d="M52 104 C52 54, 148 54, 148 104 Q100 76 52 104 Z" fill="#d97706" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <circle cx="68" cy="122" r="2.5" fill="#b45309"/><circle cx="75" cy="126" r="2.5" fill="#b45309"/><circle cx="63" cy="128" r="2.5" fill="#b45309"/>
+                    <circle cx="132" cy="122" r="2.5" fill="#b45309"/><circle cx="125" cy="126" r="2.5" fill="#b45309"/><circle cx="137" cy="128" r="2.5" fill="#b45309"/>
+                    <circle cx="80" cy="106" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="80" cy="106" r="6" fill="#0284c7"/>
+                    <circle cx="120" cy="106" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="120" cy="106" r="6" fill="#0284c7"/>
+                    <path d="M68 132 Q100 172 132 132 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
+                    <line x1="72" y1="142" x2="128" y2="142" stroke="#ec4899" stroke-width="3"/>
+                    <rect x="86" y="139" width="6" height="6" fill="#06b6d4"/><rect x="97" y="139" width="6" height="6" fill="#eab308"/><rect x="108" y="139" width="6" height="6" fill="#8b5cf6"/>
                 </svg>`
             }
         ];
+
+        function getAvatarUrl(person) {
+            return `${GITHUB_RAW_BASE}/${person.fileName}`;
+        }
+
+        function renderAvatarHtml(person, imgClass = "w-full h-full object-cover") {
+            const safeSvg = person.svg.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `<img src="${getAvatarUrl(person)}" alt="${person.name}" class="${imgClass}" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(person.svg)}');">`;
+        }
 
         // Estado em memória
         let publicVitrine = {};
@@ -1101,9 +1138,9 @@
             document.getElementById('appSection').classList.remove('hidden');
             document.getElementById('logoutBtn').classList.remove('hidden');
 
-            document.getElementById('userMiniAvatar').innerHTML = personMeta.svg;
+            document.getElementById('userMiniAvatar').innerHTML = renderAvatarHtml(personMeta);
             document.getElementById('loggedUserHandle').textContent = currentProfile.usuario;
-            document.getElementById('loggedUserName').textContent = currentProfile.nome;
+            document.getElementById('loggedUserName').textContent = personMeta ? personMeta.name : currentProfile.nome;
 
             if (currentProfile.wish) {
                 document.getElementById('wishTitle').value = currentProfile.wish.title || '';
@@ -1261,373 +1298,4 @@
                 .map(p => p.id)
                 .filter(id => id !== currentProfile.id && !alreadyTakenIds.includes(id));
 
-            const unpickedSelf = PARTICIPANTS.filter(p => !alreadyTakenIds.includes(p.id));
-            if (candidates.length === 2 && unpickedSelf.length === 2) {
-                const otherUnpicked = unpickedSelf.find(p => p.id !== currentProfile.id);
-                if (otherUnpicked && candidates.includes(otherUnpicked.id)) {
-                    candidates = [otherUnpicked.id];
-                }
-            }
-
-            if (candidates.length === 0) {
-                candidates = PARTICIPANTS.map(p => p.id).filter(id => id !== currentProfile.id);
-            }
-
-            const chosenId = candidates[Math.floor(Math.random() * candidates.length)];
-
-            const writeTicketRes = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(chosenId)
-            });
-
-            if (!writeTicketRes.ok) {
-                const retryRes = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`);
-                return await retryRes.json();
-            }
-
-            // Marca apenas booleano true no ID sorteado, sem vincular a quem sorteou
-            await fetch(`${DB_ROOT}/sorteados_marcados/${chosenId}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(true)
-            });
-
-            return chosenId;
-        }
-
-        function updateDrawStatusUI() {
-            if (!currentProfile) return;
-            const pill = document.getElementById('drawStatusPill');
-
-            if (currentProfile.drawnId) {
-                pill.textContent = '✅ Já sorteado';
-                pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30';
-                document.getElementById('closedBoxView').classList.add('hidden');
-                document.getElementById('revealedResultView').classList.remove('hidden');
-                renderRevealedTarget(currentProfile.drawnId);
-            } else {
-                pill.textContent = '🎁 Falta sortear';
-                pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30';
-                document.getElementById('closedBoxView').classList.remove('hidden');
-                document.getElementById('revealedResultView').classList.add('hidden');
-            }
-        }
-
-        let isDrawing = false;
-        async function triggerDrawBox() {
-            if (isDrawing || !currentProfile) return;
-            if (currentProfile.drawnId) {
-                updateDrawStatusUI();
-                return;
-            }
-
-            isDrawing = true;
-            const btn = document.getElementById('openBoxBtn');
-            const boxWrapper = document.getElementById('mysteryBoxWrapper');
-            btn.disabled = true;
-            btn.textContent = '🥁 SORTEANDO...';
-
-            boxWrapper.classList.remove('box-idle');
-            boxWrapper.classList.add('box-shaking');
-            playSuspenseSound();
-
-            try {
-                const targetId = await getOrCreateMyTarget();
-                const updatedProfile = { ...currentProfile, drawnId: targetId };
-
-                await fetch(`${DB_ROOT}/perfis/${currentProfile.id}.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(updatedProfile)
-                });
-
-                currentProfile = updatedProfile;
-
-                setTimeout(async () => {
-                    document.getElementById('closedBoxView').classList.add('hidden');
-                    document.getElementById('revealedResultView').classList.remove('hidden');
-                    await renderRevealedTarget(targetId);
-                    updateDrawStatusUI();
-                    playRevealFanfare();
-                    launchConfetti();
-                    isDrawing = false;
-                }, 950);
-            } catch (err) {
-                console.error(err);
-                isDrawing = false;
-                btn.disabled = false;
-                btn.textContent = '🎁 ABRIR CAIXA SURPRESA!';
-                boxWrapper.classList.remove('box-shaking');
-                boxWrapper.classList.add('box-idle');
-                showToast('❌ Erro ao sortear. Tente novamente.');
-            }
-        }
-
-        async function refreshDrawnWish() {
-            if (!currentProfile || !currentProfile.drawnId) return;
-            showToast('🔄 Atualizando desejo...');
-            await renderRevealedTarget(currentProfile.drawnId);
-            showToast('✅ Lista atualizada!');
-        }
-
-        async function renderRevealedTarget(targetId) {
-            const targetMeta = PARTICIPANTS.find(p => p.id === targetId);
-            document.getElementById('drawnCaricature').innerHTML = targetMeta.svg;
-            document.getElementById('drawnName').textContent = targetMeta.name;
-            document.getElementById('drawnNickname').textContent = targetMeta.nickname;
-
-            let targetWish = null;
-            try {
-                const res = await fetch(`${DB_ROOT}/perfis/${targetId}/wish.json`);
-                if (res.ok) targetWish = await res.json();
-            } catch (e) {}
-
-            const badge = document.getElementById('wishBadgeType');
-            const titleEl = document.getElementById('drawnWishTitle');
-            const noteEl = document.getElementById('drawnWishNote');
-            const photoBox = document.getElementById('drawnPhotoBox');
-            const photoImg = document.getElementById('drawnPhotoImg');
-            const buyBtn = document.getElementById('drawnBuyLinkBtn');
-
-            if (targetWish && targetWish.title) {
-                badge.textContent = `✨ Desejo Oficial de ${targetMeta.name}`;
-                badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-200 px-2.5 py-0.5 rounded-md';
-                titleEl.textContent = targetWish.title;
-                noteEl.textContent = targetWish.note ? `Obs: ${targetWish.note}` : 'Nenhuma observação extra informada.';
-
-                if (targetWish.photo) {
-                    photoImg.src = targetWish.photo;
-                    photoBox.classList.remove('hidden');
-                } else {
-                    photoBox.classList.add('hidden');
-                }
-
-                if (targetWish.link && targetWish.link.startsWith('http')) {
-                    buyBtn.href = targetWish.link;
-                    buyBtn.classList.remove('hidden');
-                } else {
-                    buyBtn.classList.add('hidden');
-                }
-            } else {
-                badge.textContent = '💡 Sugestão Automática (Aguardando cadastro)';
-                badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-200 px-2.5 py-0.5 rounded-md';
-                titleEl.textContent = targetMeta.fallbackGift;
-                noteEl.textContent = targetMeta.fallbackNote;
-                photoBox.classList.add('hidden');
-                buyBtn.classList.add('hidden');
-            }
-        }
-
-        function copySecretResult() {
-            if (!currentProfile || !currentProfile.drawnId) return;
-            const targetMeta = PARTICIPANTS.find(p => p.id === currentProfile.drawnId);
-            const wishTitle = document.getElementById('drawnWishTitle').textContent;
-            const buyBtn = document.getElementById('drawnBuyLinkBtn');
-            const linkText = (!buyBtn.classList.contains('hidden') && buyBtn.href) ? `\n🔗 *Link:* ${buyBtn.href}` : '';
-
-            const msg = `🤫🎁 *MEU AMIGO SECRETO 2026 (SEGREDO!)*\n\n` +
-                        `👤 *Tirei:* ${targetMeta.name} ${targetMeta.nickname}\n` +
-                        `🛍️ *Presente desejado (mín. R$ 30):* ${wishTitle}${linkText}`;
-
-            const temp = document.createElement('textarea');
-            temp.value = msg;
-            temp.style.position = 'fixed';
-            temp.style.left = '-9999px';
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-                showToast('📲 Copiado! Cole nas suas mensagens salvas do WhatsApp.');
-            } catch (e) {
-                showToast('Não foi possível copiar automaticamente.');
-            }
-            document.body.removeChild(temp);
-        }
-
-        // ============================================================================
-        // MODAL DE PARTICIPANTES & CARICATURAS
-        // ============================================================================
-        function updateRegisteredCount() {
-            const count = Object.values(publicVitrine || {}).filter(v => v && v.cadastrado).length;
-            document.getElementById('registeredBadge').textContent = `${count} / ${PARTICIPANTS.length}`;
-        }
-
-        async function openGroupModal() {
-            await fetchPublicVitrine();
-            const list = document.getElementById('groupStatusList');
-            list.innerHTML = '';
-
-            PARTICIPANTS.forEach(p => {
-                const u = publicVitrine[p.id];
-                const isReg = !!(u && u.cadastrado);
-                const row = document.createElement('div');
-                row.className = 'p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3';
-                row.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-full bg-amber-200 border border-white/40 overflow-hidden flex-shrink-0 p-0.5">
-                            ${p.svg}
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold text-white leading-tight">${p.name}</p>
-                            <p class="text-[10px] text-purple-200">${p.nickname}</p>
-                            <p class="text-[11px] text-amber-300 mt-0.5">${isReg ? (u.usuario || 'Cadastrado') : 'Aguardando cadastro'}</p>
-                        </div>
-                    </div>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg flex-shrink-0 ${isReg ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-300'}">
-                        ${isReg ? '✅ Ativo' : '⏳ Pendente'}
-                    </span>
-                `;
-                list.appendChild(row);
-            });
-
-            const modal = document.getElementById('groupModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeGroupModal() {
-            const modal = document.getElementById('groupModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        let toastTimer;
-        function showToast(text) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastText').textContent = text;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 3400);
-        }
-
-        // ============================================================================
-        // SOM (WEB AUDIO API) E CONFETES
-        // ============================================================================
-        let audioCtx = null;
-        function getAudioCtx() {
-            if (!audioCtx) {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (AC) audioCtx = new AC();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-            return audioCtx;
-        }
-
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
-            showToast(soundEnabled ? 'Som ativado 🔊' : 'Som silenciado 🔇');
-        }
-
-        function playSuspenseSound() {
-            if (!soundEnabled) return;
-            const ctx = getAudioCtx();
-            if (!ctx) return;
-            const now = ctx.currentTime;
-            for (let i = 0; i < 8; i++) {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(190 + i * 45, now + i * 0.11);
-                gain.gain.setValueAtTime(0.12, now + i * 0.11);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.09);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now + i * 0.11);
-                osc.stop(now + i * 0.11 + 0.1);
-            }
-        }
-
-        function playRevealFanfare() {
-            if (!soundEnabled) return;
-            const ctx = getAudioCtx();
-            if (!ctx) return;
-            const notes = [523.25, 659.25, 783.99, 1046.50];
-            const now = ctx.currentTime;
-            notes.forEach((freq, idx) => {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-                gain.gain.setValueAtTime(0.14, now + idx * 0.09);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.45);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now + idx * 0.09);
-                osc.stop(now + idx * 0.09 + 0.46);
-            });
-        }
-
-        function launchConfetti() {
-            const canvas = document.getElementById('confettiCanvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            const colors = ['#facc15', '#ef4444', '#38bdf8', '#a855f7', '#22c55e', '#f472b6'];
-            const pieces = [];
-            for (let i = 0; i < 130; i++) {
-                pieces.push({
-                    x: canvas.width / 2 + (Math.random() - 0.5) * 140,
-                    y: canvas.height / 2,
-                    vx: (Math.random() - 0.5) * 18,
-                    vy: (Math.random() - 0.85) * 18,
-                    size: Math.random() * 9 + 5,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    rotation: Math.random() * 360,
-                    vRot: (Math.random() - 0.5) * 12
-                });
-            }
-
-            let frame = 0;
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                pieces.forEach(p => {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += 0.45;
-                    p.vx *= 0.98;
-                    p.rotation += p.vRot;
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate((p.rotation * Math.PI) / 180);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-                    ctx.restore();
-                });
-                frame++;
-                if (frame < 120) requestAnimationFrame(animate);
-                else ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-            animate();
-        }
-
-        // ============================================================================
-        // INICIALIZAÇÃO AUTOMÁTICA
-        // ============================================================================
-        window.addEventListener('DOMContentLoaded', async () => {
-            populateRegisterDropdown();
-            await fetchPublicVitrine();
-
-            try {
-                const savedSession = localStorage.getItem(SESSION_KEY);
-                if (savedSession) {
-                    const { userId, senhaHash, ticket } = JSON.parse(savedSession);
-                    const res = await fetch(`${DB_ROOT}/perfis/${userId}.json`);
-                    const profile = await res.json();
-                    if (profile && profile.senhaHash === senhaHash) {
-                        currentProfile = profile;
-                        currentSecretTicket = ticket;
-                        enterLoggedArea();
-                    }
-                }
-            } catch (e) {}
-        });
-    </script>
-</body>
-</html>
+            const unpickedSelf =
