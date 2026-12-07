@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Secreto da Galera 2026 | Cadastro, Desejos e Sorteio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --festive-red: #9E1B24;
+            --festive-red-deep: #731118;
+            --festive-red-dark: #580B10;
+            --gold-bright: #F7C948;
+            --gold-glow: #FFE07D;
+            --cream-light: #FFFDF7;
+        }
+
+        body {
+            background-color: #102A43;
+            color: var(--cream-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .christmas-backdrop {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            background-color: #FFFFFF;
+            border-radius: 9999px;
+            opacity: 0.85;
+            animation: snowFall linear infinite;
+        }
+
+        @keyframes snowFall {
+            0% {
+                transform: translateY(-10px) translateX(0px);
+            }
+            50% {
+                transform: translateY(50vh) translateX(14px);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-10px);
+            }
+        }
+
+        .christmas-frame {
+            background-color: var(--festive-red);
+            border: 2px solid var(--gold-bright);
+            box-shadow: inset 0 0 0 4px var(--festive-red), inset 0 0 0 5.5px var(--gold-glow), 0 16px 34px rgba(10, 22, 38, 0.45);
+            color: var(--cream-light);
+        }
+
+        .gold-btn {
+            background-color: var(--gold-bright);
+            color: #3A070B;
+            border: 1.5px solid var(--gold-glow);
+        }
+
+        .gold-btn:hover {
+            background-color: var(--gold-glow);
+        }
+
+        @keyframes floatBox {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+
+        .box-idle { animation: floatBox 3s ease-in-out infinite; }
+
+        @keyframes santaPeek {
+            0%, 100% { transform: translateY(0px) rotate(var(--peek-rot, -8deg)); }
+            50% { transform: translateY(-4px) rotate(calc(var(--peek-rot, -8deg) + 4deg)); }
+        }
+
+        .santa-hide-btn {
+            position: absolute;
+            z-index: 2;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+            opacity: 0.88;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+            animation: santaPeek 3.4s ease-in-out infinite;
+            background: transparent;
+            border: none;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .santa-hide-btn:hover {
+            opacity: 1;
+            transform: scale(1.14) !important;
+            z-index: 25;
+        }
+
+        .santa-hide-btn:active {
+            transform: scale(0.92) !important;
+        }
+
+        /* Balãozinho de fala do Papai Noel (usando emoji 🎅, sem imagem externa) */
+        .speech-bubble {
+            position: relative;
+            background: #FFFDF7;
+            color: #3A070B;
+            border: 2.5px solid #F7C948;
+            border-radius: 1.25rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        .speech-bubble::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 22px;
+            border-width: 9px 12px 9px 0;
+            border-style: solid;
+            border-color: transparent #F7C948 transparent transparent;
+        }
+
+        .speech-bubble::after {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 24px;
+            border-width: 7px 10px 7px 0;
+            border-style: solid;
+            border-color: transparent #FFFDF7 transparent transparent;
+        }
+
+        @keyframes bubblePop {
+            0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .bubble-animate {
+            animation: bubblePop 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col justify-between selection:bg-[#F7C948] selection:text-[#3A070B]">
+
+    <!-- CENÁRIO NATALINO ILUSTRADO EM SVG (ÁRVORE DE NATAL, ESTRELAS, PINHEIROS E NEVE NO CHÃO) -->
+    <div class="christmas-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <rect width="1440" height="900" fill="#132F4C" />
+            <rect y="640" width="1440" height="260" fill="#EBF4FA" />
+
+            <circle cx="140" cy="95" r="3" fill="#FFE07D" />
+            <circle cx="290" cy="160" r="2.2" fill="#FFFDF7" />
+            <circle cx="460" cy="80" r="3.2" fill="#F7C948" />
+            <circle cx="670" cy="120" r="2.5" fill="#FFFDF7" />
+            <circle cx="920" cy="90" r="3.4" fill="#FFE07D" />
+            <circle cx="1150" cy="145" r="2.5" fill="#FFFDF7" />
+            <circle cx="1310" cy="85" r="3.2" fill="#F7C948" />
+            <circle cx="1220" cy="220" r="2" fill="#FFFDF7" />
+            <circle cx="210" cy="240" r="2" fill="#FFFDF7" />
+
+            <polygon points="150,360 80,520 220,520" fill="#1B4D3E" />
+            <polygon points="150,430 65,610 235,610" fill="#143D30" />
+            <rect x="138" y="610" width="24" height="45" fill="#4E2A1E" />
+
+            <polygon points="1280,350 1205,515 1355,515" fill="#1B4D3E" />
+            <polygon points="1280,425 1190,610 1370,610" fill="#143D30" />
+            <rect x="1268" y="610" width="24" height="45" fill="#4E2A1E" />
+
+            <g id="mainChristmasTree">
+                <rect x="700" y="605" width="40" height="65" rx="4" fill="#5C3222" />
+                <polygon points="720,180 620,330 820,330" fill="#1F6F50" stroke="#F7C948" stroke-width="2" />
+                <polygon points="720,265 590,440 850,440" fill="#195E43" stroke="#F7C948" stroke-width="2" />
+                <polygon points="720,365 555,565 885,565" fill="#144D37" stroke="#F7C948" stroke-width="2" />
+                <polygon points="720,455 525,635 915,635" fill="#0F3E2C" stroke="#F7C948" stroke-width="2" />
+
+                <polygon points="720,130 732,162 766,162 738,182 749,214 720,194 691,214 702,182 674,162 708,162" fill="#FFE07D" stroke="#F7C948" stroke-width="2" />
+
+                <circle cx="675" cy="310" r="9" fill="#F7C948" />
+                <circle cx="765" cy="300" r="9" fill="#E63946" />
+                <circle cx="645" cy="420" r="10" fill="#E63946" />
+                <circle cx="725" cy="395" r="9" fill="#FFE07D" />
+                <circle cx="795" cy="415" r="10" fill="#F7C948" />
+                <circle cx="610" cy="535" r="10" fill="#F7C948" />
+                <circle cx="695" cy="515" r="10" fill="#E63946" />
+                <circle cx="775" cy="505" r="10" fill="#FFE07D" />
+                <circle cx="835" cy="540" r="10" fill="#E63946" />
+                <circle cx="585" cy="610" r="10" fill="#E63946" />
+                <circle cx="675" cy="595" r="10" fill="#F7C948" />
+                <circle cx="765" cy="600" r="10" fill="#E63946" />
+                <circle cx="855" cy="610" r="10" fill="#F7C948" />
+            </g>
+
+            <path d="M0,650 Q360,610 720,655 T1440,640 L1440,900 L0,900 Z" fill="#F4F9FC" />
+        </svg>
+    </div>
+
+    <!-- CAMADA DE NEVE CAINDO -->
+    <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
+    <!-- CABEÇALHO SUPERIOR -->
+    <header class="w-full max-w-xl mx-auto px-4 pt-6 pb-2 flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#9E1B24] border-2 border-[#F7C948] flex items-center justify-center text-2xl shadow-md">
+                🎄
+            </div>
+            <div>
+                <h1 class="font-serif italic text-2xl sm:text-3xl font-bold tracking-tight text-[#FFE07D] drop-shadow leading-none">
+                    Amigo Secreto
+                </h1>
+                <div class="flex items-center gap-1.5 mt-1">
+                    <span id="cloudDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <p id="cloudStatusText" class="text-[11px] text-[#FFFDF7] font-semibold drop-shadow-sm">
+                        Criptografado • Nuvem 2026
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button type="button" onclick="openSantaGuideModal(0)" 
+                class="px-3 py-2 rounded-xl bg-[#9E1B24] hover:bg-[#731118] border-2 border-[#F7C948] text-[#FFE07D] text-xs font-bold flex items-center gap-1 transition active:scale-95 shadow-md"
+                title="Explicação do Papai Noel">
+                <span>🎅</span>
+                <span>Regras</span>
+            </button>
+            <button type="button" onclick="openGroupModal()" 
+                class="px-3 py-2 rounded-xl bg-[#9E1B24] hover:bg-[#731118] border-2 border-[#F7C948] text-[#FFFDF7] text-xs font-semibold flex items-center gap-1.5 transition active:scale-95 shadow-md">
+                <span>👥</span>
+                <span id="registeredBadge">0 / 13</span>
+            </button>
+            <button type="button" id="logoutBtn" onclick="logoutUser()" 
+                class="hidden px-3 py-2 rounded-xl bg-[#FFFDF7] hover:bg-[#F7C948] border-2 border-[#F7C948] text-xs font-bold text-[#731118] transition active:scale-95 shadow-md">
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="flex-1 w-full max-w-xl mx-auto px-4 py-3 flex flex-col items-center justify-center relative z-10">
+
+        <!-- TELA 1: AUTENTICAÇÃO -->
+        <div class="w-full relative">
+            <div id="santaSlot_auth_top" class="pointer-events-auto"></div>
+            <div id="santaSlot_auth_mid" class="pointer-events-auto"></div>
+            <div id="santaSlot_auth_bottom" class="pointer-events-auto"></div>
+        <section id="authSection" class="w-full christmas-frame rounded-3xl p-6 sm:p-8 relative z-10">
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-[#580B10] rounded-2xl border border-[#F7C948]/70 mb-6">
+                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" 
+                    class="py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-[#F7C948] text-[#3A070B] shadow">
+                    🔑 Já tenho conta
+                </button>
+                <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" 
+                    class="py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all text-[#FFFDF7]/90 hover:text-white">
+                    ✨ Criar Cadastro
+                </button>
+            </div>
+
+            <!-- LOGIN -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                <div class="text-center mb-2">
+                    <h2 class="font-serif text-2xl font-bold text-[#FFFDF7]">Bem-vindo de volta!</h2>
+                    <p class="text-xs text-[#FFFDF7]/90 mt-1">Informe seu @usuário e seu código provisório de 4 números.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">Seu @usuário</label>
+                    <input type="text" id="loginUsername" required placeholder="Ex: @jeff" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" oninput="enforceStrictHandleInput(this)"
+                        class="w-full rounded-2xl bg-[#580B10] border border-[#F7C948]/80 px-4 py-3.5 text-base font-semibold text-[#FFFDF7] placeholder-[#FFFDF7]/45 focus:border-[#FFE07D] outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">Senha Provisória (4 números)</label>
+                    <input type="password" id="loginPassword" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+                        placeholder="••••" autocomplete="current-password"
+                        class="w-full rounded-2xl bg-[#580B10] border border-[#F7C948]/80 px-4 py-3.5 text-center tracking-[0.6em] text-xl font-bold text-[#FFFDF7] placeholder-[#FFFDF7]/45 focus:border-[#FFE07D] outline-none transition">
+                    <p class="text-[11px] text-[#FFFDF7]/90 mt-1">🔢 Digite apenas os 4 números da sua senha.</p>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn"
+                    class="w-full gold-btn font-display text-lg font-bold py-3.5 px-6 rounded-2xl active:translate-y-0.5 transition-all shadow-md mt-2">
+                    🚀 ENTRAR NO APP
+                </button>
+
+                <div class="text-center pt-1">
+                    <button type="button" onclick="switchAuthTab('reset')" class="text-xs text-[#FFE07D] hover:text-white underline">
+                        Esqueci minha senha e agora? Clique aqui
+                    </button>
+                </div>
+            </form>
+
+            <!-- CADASTRO -->
+            <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
+                <div class="text-center mb-2">
+                    <h2 class="font-serif text-2xl font-bold text-[#FFFDF7]">Criar meu Acesso</h2>
+                    <p class="text-xs text-[#FFFDF7]/90 mt-1">Escolha seu nome na turma, crie um @usuário e um código de 4 números.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">1. Quem é você na turma?</label>
+                    <select id="regParticipantId" required onchange="handleParticipantSelectionChange(this)"
+                        class="w-full rounded-2xl bg-[#580B10] border border-[#F7C948]/80 px-4 py-3.5 text-base font-semibold text-[#FFFDF7] focus:border-[#FFE07D] outline-none transition">
+                        <option value="">-- Selecione seu nome --</option>
+                    </select>
+                    <div id="selectedIdentityBadge" class="hidden mt-2 rounded-2xl bg-[#580B10] border border-[#F7C948] px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+                        <span class="text-[#FFE07D]">Identidade confirmada: <strong id="confirmedIdentityName" class="text-white"></strong></span>
+                        <button type="button" onclick="reopenIdentityConfirmModal()" class="text-[#FFE07D] hover:text-white underline font-semibold">
+                            Trocar / Revisar
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">2. Crie seu @usuário</label>
+                    <input type="text" id="regUsername" required placeholder="Ex: @jeff" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" oninput="enforceStrictHandleInput(this)"
+                        class="w-full rounded-2xl bg-[#580B10] border border-[#F7C948]/80 px-4 py-3.5 text-base font-semibold text-[#FFFDF7] placeholder-[#FFFDF7]/45 focus:border-[#FFE07D] outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">3. Seu E-mail</label>
+                    <input type="email" id="regEmail" required placeholder="seuemail@exemplo.com" autocomplete="email"
+                        class="w-full rounded-2xl bg-[#580B10] border border-[#F7C948]/80 px-4 py-3.5 text-sm font-semibold text-[#FFFDF7] placeholder-[#FFFDF7]/45 focus:border-[#FFE07D] outline-none transition">
+                    <p class="text-[11px] text-[#FFE07D] mt-1">💡 Caso não tenha Gmail, coloque o e-mail da sua preferência.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">4. Crie uma Senha Provisória (4 números)</label>
+                    <input type="text" id="regPassword" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+                        placeholder="Ex: 1432"
+                        class="w-full rounded-2xl bg-[#580B10] border border-[#F7C948]/80 px-4 py-3.5 text-center tracking-[0.5em] text-xl font-bold text-[#FFFDF7] placeholder-[#FFFDF7]/45 focus:border-[#FFE07D] outline-none transition">
+                    <p class="text-[11px] text-[#FFE07D] font-semibold mt-1.5 flex items-center gap-1">
+                        <span>🔢</span>
+                        <span>Digite apenas 4 números (de 0 a 9). Letras e símbolos não são aceitos.</span>
+                    </p>
+                    
+                    <div class="relative mt-2.5">
+                        <div id="santaSlot_reg_card"></div>
+                        <div class="relative z-10 bg-[#580B10] border border-[#F7C948]/70 rounded-2xl p-3 flex items-start gap-2.5">
+                        <span class="text-lg leading-none mt-0.5">🛡️</span>
+                        <p class="text-[11px] sm:text-xs text-[#FFFDF7]/95 leading-relaxed">
+                            <strong class="text-[#FFE07D] block mb-0.5">Atenção à sua segurança:</strong>
+                            Crie uma senha provisória de 4 números apenas para esta brincadeira. <strong>Não utilize senhas reais</strong> de banco, e-mail ou aplicativos pessoais.
+                        </p>
+                    </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerSubmitBtn"
+                    class="w-full gold-btn font-display text-lg font-bold py-3.5 px-6 rounded-2xl active:translate-y-0.5 transition-all shadow-md mt-2">
+                    ✅ CONCLUIR CADASTRO
+                </button>
+            </form>
+
+            <!-- CONTATO KATIA -->
+            <div id="resetForm" class="hidden space-y-4 text-center py-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#580B10] border border-[#F7C948] flex items-center justify-center text-3xl">
+                    💬
+                </div>
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-[#FFFDF7]">Esqueceu sua senha?</h2>
+                    <p class="text-sm text-[#FFE07D] font-semibold mt-2">Entre em contato com a Katia</p>
+                    <p class="text-xs text-[#FFFDF7]/90 mt-1">
+                        A redefinição automática foi desativada. Fale com a Katia para resolver o seu acesso.
+                    </p>
+                </div>
+
+                <div class="pt-1">
+                    <button type="button" onclick="switchAuthTab('login')" class="w-full gold-btn font-display text-base font-bold py-3.5 px-6 rounded-2xl transition-all shadow-md">
+                        ← Voltar para o login
+                    </button>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <!-- TELA 2: ÁREA LOGADA -->
+        <section id="appSection" class="hidden w-full space-y-4">
+            
+            <div class="christmas-frame rounded-3xl px-5 py-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <div id="userMiniAvatar" class="w-12 h-12 rounded-full bg-[#FFFDF7] border-2 border-[#F7C948] overflow-hidden flex-shrink-0"></div>
+                    <div>
+                        <p class="text-xs text-[#FFFDF7]/90">Olá, <strong id="loggedUserHandle" class="text-[#FFE07D]">@usuario</strong></p>
+                        <h2 id="loggedUserName" class="font-serif text-xl font-bold text-[#FFFDF7] leading-tight">Nome</h2>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                    <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#580B10] text-[#FFE07D] border border-[#F7C948]">
+                        ✅ Cadastro ativo
+                    </span>
+                    <button type="button" onclick="openGmailWithCredentials()" class="text-[11px] text-[#FFE07D] hover:text-white underline">
+                        📧 Enviar meu acesso por e-mail
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div id="santaSlot_logged_rule"></div>
+                <div class="relative z-10 bg-[#9E1B24] border-2 border-[#F7C948] rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs text-[#FFFDF7] shadow-md">
+                    <span class="font-semibold">🎁 Regra combinada da turma:</span>
+                    <span class="font-display font-bold text-[#FFE07D] text-sm">Presente mínimo: R$ 30,00</span>
+                </div>
+            </div>
+
+            <!-- MINI BARRA DO JOGO DE PAPAIS NOÉIS (50 CÓDIGOS ÚNICOS + EXPLICAÇÃO) -->
+            <div class="relative">
+                <div id="santaSlot_santa_banner"></div>
+                <div class="bg-[#580B10] border-2 border-[#F7C948] rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-[#FFFDF7] shadow-md relative z-10">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-lg leading-none">🎅</span>
+                        <div class="truncate">
+                            <p class="font-bold text-[#FFE07D] leading-tight">Caça aos 50 Papais Noéis</p>
+                            <p id="santaCounterSummary" class="text-[11px] text-[#FFFDF7]/90">Seus Noéis: 0 • Restam: 50/50</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openSantaGuideModal(0)"
+                        class="px-3 py-1.5 rounded-xl gold-btn font-display font-bold text-xs shadow flex-shrink-0">
+                        💬 Regras
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 p-1.5 bg-[#9E1B24] rounded-2xl border-2 border-[#F7C948] shadow-md">
+                <button type="button" id="navWishBtn" onclick="switchAppTab('wish')" 
+                    class="py-2.5 px-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-[#F7C948] text-[#3A070B] shadow flex items-center justify-center gap-1">
+                    <span>🛍️</span>
+                    <span>Desejos</span>
+                </button>
+                <button type="button" id="navGroupBtn" onclick="switchAppTab('group')" 
+                    class="py-2.5 px-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-[#FFFDF7] hover:bg-[#580B10] flex items-center justify-center gap-1">
+                    <span>👥</span>
+                    <span>Turma</span>
+                </button>
+                <button type="button" id="navRankingBtn" onclick="switchAppTab('ranking')" 
+                    class="py-2.5 px-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-[#FFFDF7] hover:bg-[#580B10] flex items-center justify-center gap-1">
+                    <span>🏆</span>
+                    <span>Placar</span>
+                </button>
+                <button type="button" id="navDrawBtn" onclick="switchAppTab('draw')" 
+                    class="py-2.5 px-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-[#FFFDF7] hover:bg-[#580B10] flex items-center justify-center gap-1">
+                    <span id="navDrawIcon">🔒</span>
+                    <span>Sorteio</span>
+                </button>
+            </div>
+
+            <!-- SUB-ABA A: MEU DESEJO -->
+            <div id="wishTab" class="christmas-frame rounded-3xl p-6 sm:p-7">
+                <div id="savedWishesView" class="hidden space-y-4">
+                    <div class="flex items-center justify-between gap-2 border-b border-[#F7C948]/50 pb-3">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#580B10] border border-[#F7C948] text-[#FFE07D] text-[10px] font-bold uppercase tracking-wider mb-1">
+                                ✅ Lista de desejos salva
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#FFFDF7]">Meus Presentes Salvos</h3>
+                        </div>
+                        <button type="button" onclick="enterWishEditMode()"
+                            class="px-3.5 py-2 rounded-xl gold-btn font-display font-bold text-xs shadow">
+                            ✏️ Editar / Adicionar
+                        </button>
+                    </div>
+
+                    <div class="relative">
+                        <div id="santaSlot_wish_list"></div>
+                        <div id="savedWishesList" class="space-y-3 relative z-10"></div>
+                    </div>
+                </div>
+
+                <div id="editWishesView" class="space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#FFFDF7]">O que você quer ganhar?</h3>
+                            <p class="text-xs text-[#FFFDF7]/90 mt-0.5">
+                                Cadastre itens a partir de <strong class="text-[#FFE07D]">R$ 30,00</strong>, com foto, link da loja e descrição (tamanho, cor, etc.).
+                            </p>
+                        </div>
+                        <button type="button" id="cancelWishEditBtn" onclick="cancelWishEditMode()" class="hidden px-3 py-1.5 rounded-xl bg-[#580B10] border border-[#F7C948]/70 text-xs font-bold text-[#FFE07D] hover:text-white">
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <form onsubmit="saveWishItem(event)" class="space-y-4">
+                        <div id="wishItemsContainer" class="space-y-4"></div>
+                        <button type="button" onclick="addWishOption()" class="w-full rounded-2xl border-2 border-dashed border-[#F7C948] bg-[#580B10]/80 hover:bg-[#580B10] text-[#FFE07D] font-bold text-sm py-3">
+                            ＋ Adicionar outra opção de presente
+                        </button>
+                        <p class="text-[11px] text-[#FFFDF7]/85">Você pode cadastrar quantas opções quiser.</p>
+                        <button type="submit" id="saveWishBtn" class="w-full gold-btn font-display text-lg font-bold py-3.5 px-6 rounded-2xl active:translate-y-0.5 transition-all shadow-md">
+                            💾 SALVAR MEUS DESEJOS NA NUVEM
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SUB-ABA B: TURMA & PRESENTES -->
+            <div id="groupTab" class="hidden christmas-frame rounded-3xl p-6 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#FFFDF7]">Turma do Amigo Secreto</h3>
+                        <p class="text-xs text-[#FFFDF7]/90 mt-0.5">Toque em um participante para abrir a lista de desejos logo abaixo do nome dele.</p>
+                    </div>
+                    <button type="button" onclick="refreshInlineGroupList()" class="px-3 py-2 rounded-xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948] text-xs font-bold text-[#FFE07D]">
+                        🔄 Atualizar
+                    </button>
+                </div>
+                <div class="relative">
+                    <div id="santaSlot_group_list"></div>
+                    <div id="inlineGroupList" class="space-y-2.5 relative z-10"></div>
+                </div>
+            </div>
+
+            <!-- SUB-ABA C: PLACAR DOS 50 PAPAIS NOÉIS -->
+            <div id="rankingTab" class="hidden christmas-frame rounded-3xl p-6 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between gap-2 border-b border-[#F7C948]/50 pb-3">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#580B10] border border-[#F7C948] text-[#FFE07D] text-[10px] font-bold uppercase tracking-wider mb-1">
+                            🎅 Caça aos 50 Códigos Únicos
+                        </span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#FFFDF7]">Placar da Turma</h3>
+                        <p id="rankingTabProgress" class="text-xs text-[#FFFDF7]/90 mt-0.5">0 de 50 Papais Noéis capturados</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button type="button" onclick="openSantaGuideModal(0)"
+                            class="px-2.5 py-2 rounded-xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948] text-xs font-bold text-[#FFE07D]">
+                            💬 Regras
+                        </button>
+                        <button type="button" onclick="refreshSantaGameData(true)"
+                            class="px-2.5 py-2 rounded-xl gold-btn font-display font-bold text-xs shadow">
+                            🔄
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rankingTabList" class="space-y-2"></div>
+
+                <div class="rounded-2xl bg-[#580B10] border border-[#F7C948]/70 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#FFE07D]">🎟️ Seus códigos únicos capturados:</p>
+                        <span id="rankingMyCodesBadge" class="text-xs font-bold text-[#FFFDF7]">0</span>
+                    </div>
+                    <div id="rankingTabMyCodesList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto text-[10px]"></div>
+                </div>
+            </div>
+
+            <!-- SUB-ABA D: SORTEIO -->
+            <div id="drawTab" class="hidden christmas-frame rounded-3xl p-6 sm:p-7 text-center space-y-4">
+                <div id="drawLockedState" class="space-y-4 py-2">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#580B10] border-2 border-[#F7C948] flex items-center justify-center text-4xl">
+                        ⏳
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-[#FFE07D]">Sorteio Aguardando a Turma</h3>
+                        <p id="drawLockedCounter" class="text-sm text-[#FFFDF7] mt-1.5">
+                            Cadastrados até agora: <strong>0 de 13</strong>.
+                        </p>
+                        <p class="text-xs text-[#FFFDF7]/90 mt-1">
+                            Assim que todos os 13 participantes concluírem o cadastro, o sorteio será liberado automaticamente aqui!
+                        </p>
+                    </div>
+                    <div id="missingParticipantsBox" class="rounded-2xl bg-[#580B10] border border-[#F7C948]/70 p-3.5 text-left space-y-1.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#FFE07D]">Quem ainda falta cadastrar:</p>
+                        <p id="missingParticipantsList" class="text-xs text-[#FFFDF7] leading-relaxed"></p>
+                    </div>
+                    <button type="button" onclick="checkDrawAvailability(true)" class="w-full py-3 px-4 rounded-2xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948] text-xs font-bold text-[#FFE07D] transition">
+                        🔄 Verificar se todos já cadastraram
+                    </button>
+                </div>
+
+                <div id="drawReadyState" class="hidden space-y-4 py-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#580B10] border border-[#F7C948] text-[#FFE07D] text-xs font-bold uppercase tracking-wider">
+                        ✅ Todos os 13 cadastrados!
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#FFFDF7]">
+                        Descubra quem você tirou!
+                    </h3>
+                    <p class="text-xs text-[#FFFDF7]/90 max-w-sm mx-auto">
+                        Toque no botão abaixo para abrir sua caixa surpresa e ver a lista de desejos do seu amigo secreto.
+                    </p>
+                    <div class="py-3 flex justify-center">
+                        <div class="w-32 h-32 rounded-3xl bg-[#580B10] border-2 border-[#F7C948] shadow-lg flex items-center justify-center text-6xl box-idle">
+                            🎁
+                        </div>
+                    </div>
+                    <button type="button" id="revealDrawBtn" onclick="executeAndRevealDraw()"
+                        class="w-full gold-btn font-display text-lg font-bold py-4 px-6 rounded-2xl active:translate-y-0.5 transition-all shadow-md">
+                        🎉 REVELAR MEU AMIGO SECRETO
+                    </button>
+                </div>
+
+                <div id="drawRevealedState" class="hidden space-y-4 text-left">
+                    <div class="text-center space-y-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-[#580B10] border border-[#F7C948] text-[#FFE07D] text-xs font-bold uppercase tracking-wider">
+                            🤫 Seu Amigo Secreto é
+                        </span>
+                        <div id="drawnAvatarBox" class="w-32 h-32 mx-auto rounded-full bg-[#FFFDF7] border-4 border-[#F7C948] overflow-hidden shadow-lg"></div>
+                        <h3 id="drawnPersonName" class="font-serif text-3xl font-bold text-[#FFFDF7]">Nome</h3>
+                    </div>
+
+                    <div id="drawnPersonWishes" class="space-y-3"></div>
+
+                    <div class="space-y-2 pt-2">
+                        <button type="button" onclick="sendDrawnResultToEmail()" class="w-full gold-btn font-display font-bold text-sm py-3.5 px-4 rounded-2xl shadow flex items-center justify-center gap-2">
+                            <span>📧</span>
+                            <span>Enviar resultado e desejos para meu E-mail</span>
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="refreshDrawnPersonWishes()" class="py-3 px-3 rounded-2xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948]/80 text-xs font-bold text-[#FFE07D]">
+                                🔄 Atualizar desejos
+                            </button>
+                            <button type="button" onclick="copyDrawnResult()" class="py-3 px-3 rounded-2xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948]/80 text-xs font-bold text-[#FFFDF7]">
+                                📋 Copiar resultado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="w-full text-center py-4 px-4 text-[11px] text-[#731118] font-bold relative z-10">
+        Protegido com criptografia SHA-256 • Presente mínimo: R$ 30,00
+    </footer>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE IDENTIDADE AO SELECIONAR NOME -->
+    <div id="confirmIdentityModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+        <div class="christmas-frame rounded-3xl max-w-md w-full p-6 space-y-4 text-center">
+            <div id="confirmIdentityAvatar" class="w-24 h-24 mx-auto rounded-full bg-[#FFFDF7] border-4 border-[#F7C948] overflow-hidden shadow-lg"></div>
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-[#580B10] border border-[#F7C948] text-[#FFE07D] text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                    ⚠️ Confirmação de identidade
+                </span>
+                <h3 class="font-serif text-2xl font-bold text-[#FFFDF7]">
+                    Você tem certeza que é <span id="confirmIdentityName" class="text-[#FFE07D]"></span>?
+                </h3>
+                <p class="text-xs sm:text-sm text-[#FFFDF7]/90 mt-2 leading-relaxed">
+                    Se você clicar no nome de outra pessoa sem querer, pode ocupar o cadastro dela. Confirme apenas se você realmente é <strong id="confirmIdentityNameBold" class="text-white"></strong>.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button type="button" onclick="confirmIdentityChoice(true)"
+                    class="py-3 px-4 rounded-2xl gold-btn font-display font-bold text-sm shadow transition">
+                    ✅ Sim, sou eu
+                </button>
+                <button type="button" onclick="confirmIdentityChoice(false)"
+                    class="py-3 px-4 rounded-2xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948]/80 text-[#FFFDF7] font-display font-bold text-sm transition">
+                    ↩️ Não, escolher outro
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PARTICIPANTES & PRESENTES -->
+    <div id="groupModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-40">
+        <div class="christmas-frame rounded-3xl max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-xl font-bold text-[#FFE07D]">👥 Turma & Presentes</h3>
+                <button type="button" onclick="closeGroupModal()" class="text-[#FFE07D] hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+            <p class="text-xs text-[#FFFDF7]/90 mb-3">
+                Toque em um participante para abrir a lista de desejos logo abaixo do nome dele:
+            </p>
+            <div id="groupStatusList" class="space-y-2 max-h-80 overflow-y-auto pr-1 mb-4"></div>
+            <button type="button" onclick="closeGroupModal()" class="w-full py-2.5 px-4 rounded-xl gold-btn text-xs font-bold transition">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL PÓS-CADASTRO -->
+    <div id="postRegisterEmailModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+        <div class="christmas-frame rounded-3xl max-w-md w-full p-6 space-y-4 text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#580B10] border border-[#F7C948] flex items-center justify-center text-3xl">
+                📧
+            </div>
+
+            <div id="postRegStep1" class="space-y-4">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#FFE07D]">
+                    Cadastro concluído!
+                </h3>
+                <p class="text-sm text-[#FFFDF7] leading-relaxed">
+                    Deseja enviar suas informações de cadastro para o seu e-mail caso você esqueça?
+                </p>
+                <div class="bg-[#580B10] border border-[#F7C948]/70 rounded-2xl p-3 text-left text-xs space-y-1">
+                    <p><span class="text-[#FFFDF7]/80">Usuário:</span> <strong id="modalRegHandle" class="text-[#FFE07D]">@usuario</strong></p>
+                    <p><span class="text-[#FFFDF7]/80">Senha (4 números):</span> <strong id="modalRegPin" class="text-white">••••</strong></p>
+                    <p><span class="text-[#FFFDF7]/80">E-mail:</span> <strong id="modalRegEmail" class="text-[#FFE07D]">email@exemplo.com</strong></p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" onclick="handlePostRegEmailYes()"
+                        class="py-3 px-4 rounded-2xl gold-btn font-display font-bold text-sm sm:text-base shadow transition">
+                        ✅ Sim (Enviar E-mail)
+                    </button>
+                    <button type="button" onclick="handlePostRegEmailNo()"
+                        class="py-3 px-4 rounded-2xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948]/80 text-[#FFFDF7] font-display font-bold text-sm sm:text-base transition">
+                        Não
+                    </button>
+                </div>
+                <button type="button" onclick="copyCredentialsToClipboard()"
+                    class="w-full py-2 px-3 rounded-xl bg-[#580B10]/80 hover:bg-[#580B10] border border-[#F7C948]/50 text-xs text-[#FFFDF7]/90 transition">
+                    📋 Copiar usuário e senha
+                </button>
+            </div>
+
+            <div id="postRegStep2" class="hidden space-y-4">
+                <h3 class="font-serif text-xl font-bold text-[#FFE07D]">
+                    Tem certeza?
+                </h3>
+                <p class="text-xs sm:text-sm text-[#FFFDF7] leading-relaxed">
+                    Se você esquecer seu <strong>@usuário</strong> ou sua senha de <strong>4 números</strong>, precisará falar com a <strong>Katia</strong> para recuperar o acesso.
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" onclick="confirmSkipEmailAndProceed()"
+                        class="py-3 px-4 rounded-2xl gold-btn font-display font-bold text-sm shadow transition">
+                        Sim, continuar
+                    </button>
+                    <button type="button" onclick="backToPostRegStep1()"
+                        class="py-3 px-4 rounded-2xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948]/80 text-[#FFFDF7] font-display font-bold text-sm transition">
+                        ← Voltar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RANKING DOS 50 PAPAIS NOÉIS -->
+    <div id="santaRankingModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+        <div class="christmas-frame rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-[#FFE07D]">🎅 Ranking de Papais Noéis</h3>
+                    <p id="santaModalProgress" class="text-xs text-[#FFFDF7]/90 mt-0.5">Carregando placar...</p>
+                </div>
+                <button type="button" onclick="closeSantaRankingModal()" class="text-[#FFE07D] hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+
+            <div class="rounded-2xl bg-[#580B10] border border-[#F7C948]/70 p-3 text-xs text-[#FFFDF7]/95 space-y-1">
+                <p>🔎 <strong class="text-[#FFE07D]">Como funciona:</strong> Existem <strong>50 Papais Noéis</strong> ao todo, cada um com um código único.</p>
+                <p>👆 Eles aparecem às vezes meio escondidos atrás dos itens na tela inicial e na aba de presentes. Clique para capturar para o seu login!</p>
+            </div>
+
+            <div id="santaRankingList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+            <div class="rounded-2xl bg-[#580B10] border border-[#F7C948]/70 p-3 space-y-1.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#FFE07D]">🎟️ Seus códigos únicos capturados:</p>
+                <div id="mySantaCodesList" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto text-[10px]"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="refreshSantaGameData(true)" class="py-2.5 px-3 rounded-xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948] text-xs font-bold text-[#FFE07D]">
+                    🔄 Atualizar Placar
+                </button>
+                <button type="button" onclick="closeSantaRankingModal()" class="py-2.5 px-3 rounded-xl gold-btn text-xs font-bold">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DO PAPAI NOEL COM BALÃOZINHOS DE FALA EXPLICANDO AS REGRAS (APENAS EMOJI 🎅) -->
+    <div id="santaGuideModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+        <div class="christmas-frame rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#F7C948]/40 pb-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🎅</span>
+                    <h3 class="font-serif text-xl font-bold text-[#FFE07D]">Recado do Papai Noel</h3>
+                </div>
+                <button type="button" onclick="closeSantaGuideModal()" class="text-[#FFE07D] hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+
+            <div class="flex items-start gap-3.5 pt-1">
+                <div class="flex flex-col items-center flex-shrink-0">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#FFFDF7] border-4 border-[#F7C948] shadow-lg flex items-center justify-center text-5xl sm:text-6xl select-none">
+                        🎅
+                    </div>
+                    <span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-[#580B10] border border-[#F7C948] text-[10px] font-bold text-[#FFE07D]">
+                        Papai Noel 2026
+                    </span>
+                </div>
+
+                <div class="flex-1 min-w-0 space-y-2">
+                    <div id="santaSpeechBubble" class="speech-bubble bubble-animate p-3.5 text-xs sm:text-sm leading-relaxed">
+                    </div>
+                    <div class="flex items-center justify-between px-1">
+                        <span id="santaBubbleStepLabel" class="text-[11px] font-bold text-[#FFE07D]">Balão 1 de 4</span>
+                        <div id="santaBubbleDots" class="flex items-center gap-1.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="prevBubbleBtn" onclick="changeSantaBubble(-1)"
+                    class="py-3 px-4 rounded-2xl bg-[#580B10] hover:bg-[#42070B] border border-[#F7C948]/80 text-[#FFFDF7] font-display font-bold text-sm transition disabled:opacity-40">
+                    ← Anterior
+                </button>
+                <button type="button" id="nextBubbleBtn" onclick="changeSantaBubble(1)"
+                    class="py-3 px-4 rounded-2xl gold-btn font-display font-bold text-sm shadow transition">
+                    Próximo →
+                </button>
+            </div>
+            <div class="pt-1 border-t border-[#F7C948]/30 text-center">
+                <button type="button" onclick="blindPreGenerateDraw(false)"
+                    class="text-[11px] text-[#FFE07D]/85 hover:text-white underline">
+                    🔐 Gerar e blindar sorteio previamente (às cegas)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#9E1B24] border-2 border-[#F7C948] text-[#FFFDF7] font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-xl hidden items-center gap-2 z-50 max-w-[92vw] text-center">
+        <span id="toastText">Mensagem</span>
+    </div>
+
+    <script>
+        const FIREBASE_DB_URL = "https://amigo-secreto-2026-666f0-default-rtdb.firebaseio.com";
+        const DB_ROOT = `${FIREBASE_DB_URL}/amigo_secreto_v2`;
+        const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/JEFFSAPP/Amigo-Secreto-2026/main/AVATARES";
+        const APP_SALT = "AMIGO_SECRETO_2026_SALT_SECURE_V2";
+        const SESSION_KEY = "amigo_secreto_2026_v2_session";
+        const EMAIL_KEY_PREFIX = 'amigo_secreto_2026_email_';
+
+        const PARTICIPANTS = [
+            { id: 'andre', fileName: 'andre.webp', name: 'André', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#ffdbac" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'edmilson', fileName: 'edmilson.webp', name: 'Vovô Edimilson', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#f1c27d" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'jefferson', fileName: 'jefferson.webp', name: 'Jefferson', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#ffdbac" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'jose', fileName: 'jose.webp', name: 'José Calaça', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#f1c27d" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'karen', fileName: 'karen.webp', name: 'Karen', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#ffdbac" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'katia', fileName: 'katia.webp', name: 'Katia', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#ffdbac" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'lais', fileName: 'lais.webp', name: 'Lais', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#ffdbac" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'lucas', fileName: 'lucas.webp', name: 'Lucas', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#f1c27d" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'marcio', fileName: 'Marcio.webp', name: 'Marcio', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#f1c27d" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'luciana', fileName: 'luciana.webp', name: 'Luciana', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#ffdbac" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'markus', fileName: 'markus.webp', name: 'Markus', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#e0ac69" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'pedro', fileName: 'pedro.webp', name: 'Pedro', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#f1c27d" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'sophia', fileName: 'sophia.webp', name: 'Sophia', svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="80" fill="#ffdbac" stroke="#9E1B24" stroke-width="4"/><circle cx="76" cy="100" r="10" fill="#9E1B24"/><circle cx="124" cy="100" r="10" fill="#9E1B24"/><path d="M74 138 Q100 160 126 138" stroke="#9E1B24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>` },
+        ];
+
+        function initSnowfall() {
+            const snowLayer = document.getElementById('snowLayer');
+            if (!snowLayer || snowLayer.children.length > 0) return;
+            const totalFlakes = 28;
+            for (let i = 0; i < totalFlakes; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                const size = 3 + (i % 4) * 1.5;
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.left = `${((i * 37) % 100)}%`;
+                flake.style.animationDuration = `${7 + (i % 6) * 1.8}s`;
+                flake.style.animationDelay = `-${(i % 7) * 1.4}s`;
+                snowLayer.appendChild(flake);
+            }
+        }
+
+        function getAvatarCandidates(person) {
+            if (!person) return [];
+            const rawName = (person.name || '').trim();
+            const noAccents = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const lower = noAccents.toLowerCase();
+            const upper = noAccents.toUpperCase();
+            const title = lower ? lower.charAt(0).toUpperCase() + lower.slice(1) : '';
+            const bases = Array.from(new Set([
+                person.fileName ? person.fileName.replace(/\.[^.]+$/, '') : '',
+                person.id ? String(person.id).toLowerCase() : '',
+                lower, rawName, noAccents, title, upper
+            ].filter(Boolean)));
+            const exts = ['webp', 'png', 'jpg', 'jpeg'];
+            const urls = [];
+            for (const base of bases) {
+                for (const ext of exts) {
+                    urls.push(`${GITHUB_RAW_BASE}/${encodeURIComponent(base)}.${ext}`);
+                }
+            }
+            return urls;
+        }
+
+        function handleAvatarError(imgEl) {
+            const list = JSON.parse(decodeURIComponent(imgEl.dataset.candidates || '[]'));
+            const nextIdx = Number(imgEl.dataset.idx || 0) + 1;
+            if (nextIdx < list.length) {
+                imgEl.dataset.idx = String(nextIdx);
+                imgEl.src = list[nextIdx];
+            } else {
+                imgEl.outerHTML = decodeURIComponent(imgEl.dataset.fallback || '');
+            }
+        }
+
+        function renderAvatarHtml(person, imgClass = "w-full h-full object-cover") {
+            if (!person) return '';
+            const candidates = getAvatarCandidates(person);
+            const encodedCandidates = encodeURIComponent(JSON.stringify(candidates));
+            const encodedFallback = encodeURIComponent(person.svg || '');
+            return `<img src="${candidates[0]}" data-idx="0" data-candidates="${encodedCandidates}" data-fallback="${encodedFallback}" alt="${escapeHtml(person.name)}" class="${imgClass}" onerror="handleAvatarError(this)">`;
+        }
+
+        let publicVitrine = {};
+        let giftCommentsCache = {};
+        let santaCapturedMap = {};
+        let currentVisibleSanta = null;
+        let santaSpawnTimer = null;
+        let pendingPreLoginSantaCode = "";
+        const TOTAL_SANTAS = 50;
+        const PENDING_SANTA_STORAGE_KEY = "amigo_secreto_2026_pending_santa";
+        let currentProfile = null;
+        let currentSecretTicket = "";
+        let currentRawPin = "";
+        let currentRawEmail = "";
+        let currentDrawnTargetId = "";
+        let currentDrawnTargetWishes = [];
+        let pendingIdentityId = "";
+        let confirmedIdentityId = "";
+
+        async function sha256Hex(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function hashPassword(username, pin) {
+            return await sha256Hex(`${APP_SALT}::PASS::${username}::${pin}`);
+        }
+
+        async function hashEmail(username, email) {
+            return await sha256Hex(`${APP_SALT}::EMAIL::${username}::${email.trim().toLowerCase()}`);
+        }
+
+        async function generateUnifiedTicket(userId, senhaHash, emailHash = '') {
+            const fullHex = await sha256Hex(`${APP_SALT}::TICKET_V4::${userId}::${senhaHash}::${emailHash}`);
+            return fullHex.slice(0, 40);
+        }
+
+        function enforceStrictHandleInput(inputEl) {
+            if (!inputEl) return;
+            let val = inputEl.value.toLowerCase();
+            val = val.replace(/\s+/g, '');
+            val = val.replace(/[^a-z0-9_@.]/g, '');
+            val = val.replace(/@+/g, '');
+            if (val.length > 0) {
+                val = '@' + val;
+            }
+            inputEl.value = val;
+        }
+
+        function normalizeHandle(raw) {
+            let clean = String(raw || '').toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9_@.]/g, '').replace(/@+/g, '');
+            if (!clean) return '';
+            return '@' + clean;
+        }
+
+        function isStrictHandleValid(raw) {
+            const trimmed = String(raw || '');
+            return /^@[a-z0-9_.]+$/.test(trimmed);
+        }
+
+        async function fetchPublicVitrine() {
+            try {
+                setCloudStatus('syncing');
+                const ts = Date.now();
+                const [vitrineRes, perfisRes] = await Promise.all([
+                    fetch(`${DB_ROOT}/vitrine_publica.json?t=${ts}`, { cache: 'no-store' }),
+                    fetch(`${DB_ROOT}/perfis.json?t=${ts}`, { cache: 'no-store' })
+                ]);
+                if (!vitrineRes.ok) throw new Error('Falha de rede');
+
+                const vitrineData = (await vitrineRes.json()) || {};
+                const perfisData = perfisRes.ok ? ((await perfisRes.json()) || {}) : null;
+
+                const syncedVitrine = {};
+                const cleanupPromises = [];
+
+                for (const p of PARTICIPANTS) {
+                    const vEntry = vitrineData[p.id];
+                    const pEntry = perfisData ? perfisData[p.id] : undefined;
+
+                    if (perfisData !== null) {
+                        if (!pEntry) {
+                            if (vEntry) {
+                                cleanupPromises.push(
+                                    fetch(`${DB_ROOT}/vitrine_publica/${p.id}.json`, { method: 'DELETE' }).catch(() => {})
+                                );
+                            }
+                            continue;
+                        }
+                        syncedVitrine[p.id] = {
+                            nome: p.name,
+                            usuario: pEntry.usuario || (vEntry && vEntry.usuario) || '',
+                            cadastrado: true
+                        };
+                        if (!vEntry || !vEntry.cadastrado) {
+                            cleanupPromises.push(
+                                fetch(`${DB_ROOT}/vitrine_publica/${p.id}.json`, {
+                                    method: 'PUT',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify(syncedVitrine[p.id])
+                                }).catch(() => {})
+                            );
+                        }
+                    } else if (vEntry && vEntry.cadastrado) {
+                        syncedVitrine[p.id] = vEntry;
+                    }
+                }
+
+                if (cleanupPromises.length > 0) {
+                    await Promise.all(cleanupPromises);
+                }
+
+                publicVitrine = syncedVitrine;
+                setCloudStatus('online');
+                updateRegisteredCount();
+                populateRegisterDropdown();
+                return publicVitrine;
+            } catch (err) {
+                console.error(err);
+                setCloudStatus('offline');
+                return publicVitrine;
+            }
+        }
+
+        function setCloudStatus(status) {
+            const dot = document.getElementById('cloudDot');
+            const txt = document.getElementById('cloudStatusText');
+            if (status === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-[#FFE07D] animate-ping';
+                txt.textContent = 'Sincronizando...';
+            } else if (status === 'online') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                txt.textContent = 'Criptografado • Nuvem 2026';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                txt.textContent = 'Erro de conexão com Firebase';
+            }
+        }
+
+        function switchAuthTab(tab) {
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+            document.getElementById('resetForm').classList.toggle('hidden', tab !== 'reset');
+
+            const isLogin = tab === 'login' || tab === 'reset';
+            document.getElementById('tabLoginBtn').className = isLogin
+                ? 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-[#F7C948] text-[#3A070B] shadow'
+                : 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all text-[#FFFDF7]/90 hover:text-white';
+
+            document.getElementById('tabRegisterBtn').className = tab === 'register'
+                ? 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-[#F7C948] text-[#3A070B] shadow'
+                : 'py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition-all text-[#FFFDF7]/90 hover:text-white';
+        }
+
+        function updateIdentityBadgeUi() {
+            const select = document.getElementById('regParticipantId');
+            const badge = document.getElementById('selectedIdentityBadge');
+            const selectedId = select.value;
+            if (selectedId && confirmedIdentityId === selectedId) {
+                const person = PARTICIPANTS.find(p => p.id === selectedId);
+                document.getElementById('confirmedIdentityName').textContent = person ? person.name : '';
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openConfirmIdentityModal(participantId) {
+            const person = PARTICIPANTS.find(p => p.id === participantId);
+            if (!person) return;
+            pendingIdentityId = participantId;
+            document.getElementById('confirmIdentityAvatar').innerHTML = renderAvatarHtml(person);
+            document.getElementById('confirmIdentityName').textContent = person.name;
+            document.getElementById('confirmIdentityNameBold').textContent = person.name;
+            const modal = document.getElementById('confirmIdentityModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmIdentityModal() {
+            const modal = document.getElementById('confirmIdentityModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleParticipantSelectionChange(selectEl) {
+            const chosenId = selectEl.value;
+            if (!chosenId) {
+                confirmedIdentityId = '';
+                pendingIdentityId = '';
+                updateIdentityBadgeUi();
+                return;
+            }
+            if (confirmedIdentityId === chosenId) {
+                updateIdentityBadgeUi();
+                return;
+            }
+            openConfirmIdentityModal(chosenId);
+        }
+
+        function confirmIdentityChoice(isConfirmed) {
+            const select = document.getElementById('regParticipantId');
+            if (isConfirmed && pendingIdentityId) {
+                confirmedIdentityId = pendingIdentityId;
+                select.value = pendingIdentityId;
+                updateIdentityBadgeUi();
+                closeConfirmIdentityModal();
+                pendingIdentityId = '';
+            } else {
+                confirmedIdentityId = '';
+                pendingIdentityId = '';
+                select.value = '';
+                updateIdentityBadgeUi();
+                closeConfirmIdentityModal();
+                showToast('Escolha o seu nome na lista com atenção.');
+            }
+        }
+
+        function reopenIdentityConfirmModal() {
+            const select = document.getElementById('regParticipantId');
+            if (select.value) {
+                openConfirmIdentityModal(select.value);
+            }
+        }
+
+        function populateRegisterDropdown() {
+            const select = document.getElementById('regParticipantId');
+            const currentVal = select.value;
+            select.innerHTML = '<option value="">-- Selecione seu nome --</option>';
+
+            PARTICIPANTS.forEach(p => {
+                const entry = publicVitrine[p.id];
+                const alreadyRegistered = !!(entry && entry.cadastrado);
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = alreadyRegistered ? `${p.name} (Já cadastrado)` : p.name;
+                opt.disabled = alreadyRegistered;
+                select.appendChild(opt);
+            });
+            if (currentVal && (!publicVitrine[currentVal] || !publicVitrine[currentVal].cadastrado)) {
+                select.value = currentVal;
+            } else {
+                select.value = '';
+                confirmedIdentityId = '';
+            }
+            updateIdentityBadgeUi();
+        }
+
+        async function atomicCreateIfNotExists(url, payload) {
+            const checkRes = await fetch(url, { headers: { 'X-Firebase-ETag': 'true' }, cache: 'no-store' });
+            if (!checkRes.ok) throw new Error('Erro de permissão ou rede ao consultar o banco.');
+            const etag = checkRes.headers.get('ETag');
+            const existingData = await checkRes.json();
+            if (existingData !== null) {
+                return { ok: false, reason: 'already_exists', existingData };
+            }
+
+            const headers = { 'Content-Type': 'application/json' };
+            if (etag) headers['if-match'] = etag;
+            const putRes = await fetch(url, {
+                method: 'PUT',
+                headers,
+                body: JSON.stringify(payload)
+            });
+
+            if (putRes.status === 412) return { ok: false, reason: 'race_conflict' };
+            if (!putRes.ok) throw new Error('Falha ao gravar no Firebase.');
+            return { ok: true };
+        }
+
+        function openPostRegisterEmailModal() {
+            document.getElementById('modalRegHandle').textContent = currentProfile ? currentProfile.usuario : '';
+            document.getElementById('modalRegPin').textContent = currentRawPin || '••••';
+            document.getElementById('modalRegEmail').textContent = currentRawEmail || '';
+            document.getElementById('postRegStep1').classList.remove('hidden');
+            document.getElementById('postRegStep2').classList.add('hidden');
+            const modal = document.getElementById('postRegisterEmailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePostRegisterEmailModal() {
+            const modal = document.getElementById('postRegisterEmailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handlePostRegEmailYes() {
+            openGmailWithCredentials();
+            closePostRegisterEmailModal();
+            enterLoggedArea();
+        }
+
+        function handlePostRegEmailNo() {
+            document.getElementById('postRegStep1').classList.add('hidden');
+            document.getElementById('postRegStep2').classList.remove('hidden');
+        }
+
+        function backToPostRegStep1() {
+            document.getElementById('postRegStep2').classList.add('hidden');
+            document.getElementById('postRegStep1').classList.remove('hidden');
+        }
+
+        function confirmSkipEmailAndProceed() {
+            closePostRegisterEmailModal();
+            enterLoggedArea();
+        }
+
+        async function copyCredentialsToClipboard() {
+            if (!currentProfile) return;
+            const pinInfo = currentRawPin ? currentRawPin : '(código de 4 números cadastrado)';
+            const text = `Amigo Secreto 2026\nUsuário: ${currentProfile.usuario}\nSenha: ${pinInfo}`;
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('📋 Usuário e senha copiados!');
+            } catch {
+                showToast(`${currentProfile.usuario} • Senha: ${pinInfo}`);
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const btn = document.getElementById('registerSubmitBtn');
+            const participantId = document.getElementById('regParticipantId').value;
+            const rawRegUser = document.getElementById('regUsername').value;
+            enforceStrictHandleInput(document.getElementById('regUsername'));
+            if (!isStrictHandleValid(document.getElementById('regUsername').value)) {
+                showToast('⚠️ O @usuário deve começar com @, ser minúsculo e ficar tudo junto (sem espaços).');
+                return;
+            }
+            const username = normalizeHandle(rawRegUser);
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const pin = document.getElementById('regPassword').value.trim();
+
+            if (!participantId || !username || !email) {
+                showToast('Preencha seu nome, @usuário e e-mail!');
+                return;
+            }
+            if (confirmedIdentityId !== participantId) {
+                openConfirmIdentityModal(participantId);
+                return;
+            }
+            if (!/^\d{4}$/.test(pin)) {
+                showToast('⚠️ Lembrete: a senha precisa ter exatamente 4 números!');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '🔒 Verificando disponibilidade...';
+
+            try {
+                await fetchPublicVitrine();
+
+                if (publicVitrine[participantId] && publicVitrine[participantId].cadastrado) {
+                    showToast('Essa pessoa já foi cadastrada! Use a aba "Já tenho conta".');
+                    return;
+                }
+
+                const handleTaken = Object.values(publicVitrine).some(u => u && u.usuario === username);
+                if (handleTaken) {
+                    showToast(`O usuário ${username} já está em uso! Escolha outro.`);
+                    return;
+                }
+
+                const personInfo = PARTICIPANTS.find(p => p.id === participantId);
+                const senhaHash = await hashPassword(username, pin);
+                const emailHash = await hashEmail(username, email);
+                const ticket = await generateUnifiedTicket(participantId, senhaHash, emailHash);
+
+                const newProfile = {
+                    id: participantId,
+                    nome: personInfo.name,
+                    usuario: username,
+                    senhaHash: senhaHash,
+                    emailHash: emailHash,
+                    email: email,
+                    wish: null,
+                    wishItems: [],
+                    createdAt: new Date().toISOString()
+                };
+
+                const atomicResult = await atomicCreateIfNotExists(`${DB_ROOT}/perfis/${participantId}.json`, newProfile);
+                if (!atomicResult.ok) {
+                    await fetchPublicVitrine();
+                    showToast('⚠️ Esse participante acabou de ser cadastrado por outra pessoa! Escolha outro nome.');
+                    return;
+                }
+
+                await fetch(`${DB_ROOT}/vitrine_publica/${participantId}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nome: personInfo.name,
+                        usuario: username,
+                        cadastrado: true
+                    })
+                });
+
+                publicVitrine[participantId] = { nome: personInfo.name, usuario: username, cadastrado: true };
+                currentProfile = newProfile;
+                currentSecretTicket = ticket;
+                currentRawPin = pin;
+                currentRawEmail = email;
+
+                localStorage.setItem(EMAIL_KEY_PREFIX + participantId, email);
+                localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: participantId, senhaHash, ticket, email }));
+                updateRegisteredCount();
+                openPostRegisterEmailModal();
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Erro ao criar cadastro. Verifique a conexão com Firebase.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '✅ CONCLUIR CADASTRO';
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginSubmitBtn');
+            const rawLoginUser = document.getElementById('loginUsername').value;
+            enforceStrictHandleInput(document.getElementById('loginUsername'));
+            if (!isStrictHandleValid(document.getElementById('loginUsername').value)) {
+                showToast('⚠️ O @usuário deve começar com @, ser minúsculo e ficar tudo junto (sem espaços).');
+                return;
+            }
+            const username = normalizeHandle(rawLoginUser);
+            const pin = document.getElementById('loginPassword').value.trim();
+
+            if (!username || !/^\d{4}$/.test(pin)) {
+                showToast('Informe seu @usuário e os 4 números da sua senha.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '🔑 Verificando...';
+
+            try {
+                await fetchPublicVitrine();
+                const entry = Object.entries(publicVitrine).find(([_, val]) => val && val.usuario === username);
+                if (!entry) {
+                    showToast('❌ @usuário não encontrado!');
+                    return;
+                }
+
+                const [userId] = entry;
+                const res = await fetch(`${DB_ROOT}/perfis/${userId}.json?t=${Date.now()}`, { cache: 'no-store' });
+                const profile = await res.json();
+
+                const inputHash = await hashPassword(username, pin);
+                if (!profile || profile.senhaHash !== inputHash) {
+                    showToast('❌ Senha incorreta!');
+                    return;
+                }
+
+                const ticket = await generateUnifiedTicket(userId, inputHash, profile.emailHash || '');
+                currentProfile = profile;
+                currentSecretTicket = ticket;
+                currentRawPin = pin;
+                currentRawEmail = profile.email || localStorage.getItem(EMAIL_KEY_PREFIX + userId) || '';
+
+                localStorage.setItem(SESSION_KEY, JSON.stringify({ userId, senhaHash: inputHash, ticket, email: currentRawEmail }));
+                showToast(`👋 Bem-vindo(a), ${profile.nome}!`);
+                enterLoggedArea();
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Erro ao entrar. Tente novamente.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🚀 ENTRAR NO APP';
+            }
+        }
+
+        function dispatchEmailComposer(toEmail, subject, body) {
+            const encSubject = encodeURIComponent(subject);
+            const encBody = encodeURIComponent(body);
+            const encTo = toEmail ? encodeURIComponent(toEmail) : '';
+            if (!toEmail || toEmail.endsWith('@gmail.com')) {
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSubject}&body=${encBody}`;
+                const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    window.location.href = `mailto:${encTo}?subject=${encSubject}&body=${encBody}`;
+                }
+            } else {
+                window.location.href = `mailto:${encTo}?subject=${encSubject}&body=${encBody}`;
+            }
+        }
+
+        function openGmailWithCredentials() {
+            if (!currentProfile) return;
+            let senhaParaEnviar = currentRawPin;
+            if (!senhaParaEnviar) {
+                const digitada = window.prompt('Digite sua senha de 4 números para incluir no e-mail:');
+                if (digitada !== null) {
+                    senhaParaEnviar = digitada.replace(/[^0-9]/g, '').slice(0, 4);
+                    if (senhaParaEnviar) currentRawPin = senhaParaEnviar;
+                }
+            }
+            const subject = 'Meu Acesso - Amigo Secreto 2026';
+            const body =
+                `Olá ${currentProfile.nome}!\n\n` +
+                `Guarde seus dados de acesso ao Amigo Secreto 2026:\n` +
+                `• Usuário: ${currentProfile.usuario}\n` +
+                `• Senha provisória: ${senhaParaEnviar || '(sua senha de 4 números)'}\n`;
+            const toEmail = currentRawEmail || currentProfile.email || '';
+            dispatchEmailComposer(toEmail, subject, body);
+        }
+
+        function sendDrawnResultToEmail() {
+            if (!currentProfile || !currentDrawnTargetId) return;
+            const targetPerson = PARTICIPANTS.find(p => p.id === currentDrawnTargetId);
+            if (!targetPerson) return;
+
+            let wishesText = 'Ainda não cadastrou opções de presente.';
+            if (Array.isArray(currentDrawnTargetWishes) && currentDrawnTargetWishes.length > 0) {
+                wishesText = currentDrawnTargetWishes.map((w, idx) => {
+                    const lines = [`${idx + 1}. ${w.title || 'Presente'}`];
+                    if (w.note) lines.push(`   Detalhes: ${w.note}`);
+                    if (w.link) lines.push(`   Link: ${w.link}`);
+                    return lines.join('\n');
+                }).join('\n\n');
+            }
+
+            const subject = `Meu Amigo Secreto 2026: ${targetPerson.name}`;
+            const body =
+                `Olá ${currentProfile.nome}!\n\n` +
+                `Resultado do seu sorteio no Amigo Secreto 2026:\n` +
+                `🎁 Você tirou: ${targetPerson.name}\n` +
+                `💸 Valor mínimo combinado: R$ 30,00\n\n` +
+                `Lista de desejos de ${targetPerson.name}:\n${wishesText}\n`;
+
+            const toEmail = currentRawEmail || currentProfile.email || '';
+            dispatchEmailComposer(toEmail, subject, body);
+        }
+
+        function logoutUser() {
+            currentProfile = null;
+            currentSecretTicket = "";
+            currentRawPin = "";
+            currentDrawnTargetId = "";
+            currentDrawnTargetWishes = [];
+            confirmedIdentityId = "";
+            pendingIdentityId = "";
+            localStorage.removeItem(SESSION_KEY);
+            document.getElementById('appSection').classList.add('hidden');
+            document.getElementById('logoutBtn').classList.add('hidden');
+            document.getElementById('authSection').classList.remove('hidden');
+            document.getElementById('loginPassword').value = '';
+            switchAuthTab('login');
+            fetchPublicVitrine();
+            startSantaHidingLoop();
+        }
+
+        function enterLoggedArea() {
+            if (!currentProfile) return;
+            const personMeta = PARTICIPANTS.find(p => p.id === currentProfile.id);
+
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('appSection').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.remove('hidden');
+
+            document.getElementById('userMiniAvatar').innerHTML = renderAvatarHtml(personMeta);
+            document.getElementById('loggedUserHandle').textContent = currentProfile.usuario;
+            document.getElementById('loggedUserName').textContent = personMeta ? personMeta.name : currentProfile.nome;
+
+            syncWishViewMode();
+            updateRegisteredCount();
+            switchAppTab('wish');
+            initSantaGameAfterLogin();
+        }
+
+        function getCurrentUserWishItems() {
+            if (!currentProfile) return [];
+            if (Array.isArray(currentProfile.wishItems) && currentProfile.wishItems.length > 0) {
+                return currentProfile.wishItems;
+            }
+            if (currentProfile.wish && currentProfile.wish.title) {
+                return [currentProfile.wish];
+            }
+            return [];
+        }
+
+        function syncWishViewMode() {
+            const items = getCurrentUserWishItems();
+            const savedView = document.getElementById('savedWishesView');
+            const editView = document.getElementById('editWishesView');
+            const cancelBtn = document.getElementById('cancelWishEditBtn');
+
+            if (items.length > 0) {
+                savedView.classList.remove('hidden');
+                editView.classList.add('hidden');
+                renderSavedWishesList(items);
+            } else {
+                savedView.classList.add('hidden');
+                editView.classList.remove('hidden');
+                cancelBtn.classList.add('hidden');
+                renderWishEditor([]);
+            }
+        }
+
+        function renderSavedWishesList(items) {
+            const container = document.getElementById('savedWishesList');
+            container.innerHTML = items.map((wish, idx) => `
+                <div class="rounded-2xl bg-[#580B10] border border-[#F7C948] p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#FFE07D]">Opção ${idx + 1} • Salvo</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="enterWishEditMode(${idx})" class="px-2.5 py-1 rounded-lg bg-[#F7C948] text-[#3A070B] text-xs font-bold hover:bg-[#FFE07D]">
+                                ✏️ Editar
+                            </button>
+                            <button type="button" onclick="deleteSavedWishOption(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-950 border border-rose-400/60 text-rose-100 text-xs font-bold hover:bg-rose-900">
+                                🗑️ Excluir
+                            </button>
+                        </div>
+                    </div>
+                    ${wish.photo ? `<img src="${wish.photo}" alt="Foto do presente ${idx + 1}" class="w-full max-h-52 object-contain rounded-xl bg-white p-1" onerror="this.style.display='none'">` : ''}
+                    <p class="font-bold text-base text-[#FFFDF7]">${escapeHtml(wish.title || 'Presente')}</p>
+                    ${wish.note ? `<p class="text-xs text-[#FFFDF7]/90"><strong>Descrição / Tamanho:</strong> ${escapeHtml(wish.note)}</p>` : ''}
+                    ${wish.link && /^https?:\/\//i.test(wish.link) ? `
+                        <div class="pt-1">
+                            <a href="${escapeHtml(wish.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl gold-btn text-xs font-bold px-3.5 py-2">
+                                🔗 Abrir link da loja ↗
+                            </a>
+                        </div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function enterWishEditMode(focusIndex = 0) {
+            const items = getCurrentUserWishItems();
+            document.getElementById('savedWishesView').classList.add('hidden');
+            document.getElementById('editWishesView').classList.remove('hidden');
+            const cancelBtn = document.getElementById('cancelWishEditBtn');
+            if (items.length > 0) {
+                cancelBtn.classList.remove('hidden');
+            } else {
+                cancelBtn.classList.add('hidden');
+            }
+            renderWishEditor(items);
+            const cards = document.querySelectorAll('#wishItemsContainer .wish-option-card');
+            if (cards[focusIndex]) {
+                cards[focusIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const titleInput = cards[focusIndex].querySelector('[data-field="title"]');
+                if (titleInput) titleInput.focus();
+            }
+        }
+
+        function cancelWishEditMode() {
+            syncWishViewMode();
+        }
+
+        async function deleteSavedWishOption(index) {
+            if (!currentProfile) return;
+            const items = [...getCurrentUserWishItems()];
+            if (index < 0 || index >= items.length) return;
+
+            items.splice(index, 1);
+            try {
+                const updated = {
+                    ...currentProfile,
+                    wishItems: items,
+                    wish: items.length > 0 ? items[0] : null
+                };
+                const res = await fetch(`${DB_ROOT}/perfis/${currentProfile.id}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updated)
+                });
+                if (!res.ok) throw new Error('Falha ao excluir opção');
+                currentProfile = updated;
+                showToast('🗑️ Opção de presente excluída!');
+                syncWishViewMode();
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Erro ao excluir. Tente novamente.');
+            }
+        }
+
+        function switchAppTab(tab) {
+            const isWish = tab === 'wish';
+            const isGroup = tab === 'group';
+            const isRanking = tab === 'ranking';
+            const isDraw = tab === 'draw';
+            document.getElementById('wishTab').classList.toggle('hidden', !isWish);
+            document.getElementById('groupTab').classList.toggle('hidden', !isGroup);
+            document.getElementById('rankingTab').classList.toggle('hidden', !isRanking);
+            document.getElementById('drawTab').classList.toggle('hidden', !isDraw);
+
+            const activeClass = 'py-2.5 px-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-[#F7C948] text-[#3A070B] shadow flex items-center justify-center gap-1';
+            const inactiveClass = 'py-2.5 px-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-[#FFFDF7] hover:bg-[#580B10] flex items-center justify-center gap-1';
+            document.getElementById('navWishBtn').className = isWish ? activeClass : inactiveClass;
+            document.getElementById('navGroupBtn').className = isGroup ? activeClass : inactiveClass;
+            document.getElementById('navRankingBtn').className = isRanking ? activeClass : inactiveClass;
+            document.getElementById('navDrawBtn').className = isDraw ? activeClass : inactiveClass;
+
+            if (isGroup) {
+                renderInlineGroupList();
+                maybeSpawnHiddenSanta('group');
+            }
+            if (isWish) {
+                maybeSpawnHiddenSanta('wish');
+            }
+            if (isRanking) {
+                renderRankingTab();
+                refreshSantaGameData(false);
+            }
+            if (isDraw) checkDrawAvailability(false);
+        }
+
+        function getRegisteredCount() {
+            return PARTICIPANTS.filter(person => publicVitrine[person.id] && publicVitrine[person.id].cadastrado).length;
+        }
+
+        function updateRegisteredCount() {
+            const count = getRegisteredCount();
+            document.getElementById('registeredBadge').textContent = `${count} / ${PARTICIPANTS.length}`;
+            const drawIcon = document.getElementById('navDrawIcon');
+            if (drawIcon) {
+                drawIcon.textContent = count >= PARTICIPANTS.length ? '🎁' : '🔒';
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(showToast.timer);
+            showToast.timer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        function generateDerangementIds(ids) {
+            const arr = [...ids];
+            for (let attempt = 0; attempt < 200; attempt++) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                if (arr.every((val, idx) => val !== ids[idx])) {
+                    return arr;
+                }
+            }
+            return ids.map((_, idx) => ids[(idx + 1) % ids.length]);
+        }
+
+        async function checkDrawAvailability(manualRefresh = false) {
+            await fetchPublicVitrine();
+            const count = getRegisteredCount();
+            const allReady = count >= PARTICIPANTS.length;
+
+            const lockedEl = document.getElementById('drawLockedState');
+            const readyEl = document.getElementById('drawReadyState');
+            const revealedEl = document.getElementById('drawRevealedState');
+
+            if (!allReady) {
+                lockedEl.classList.remove('hidden');
+                readyEl.classList.add('hidden');
+                revealedEl.classList.add('hidden');
+                document.getElementById('drawLockedCounter').innerHTML = `Cadastrados até agora: <strong>${count} de ${PARTICIPANTS.length}</strong>.`;
+                const missingNames = PARTICIPANTS
+                    .filter(p => !(publicVitrine[p.id] && publicVitrine[p.id].cadastrado))
+                    .map(p => p.name);
+                document.getElementById('missingParticipantsList').textContent = missingNames.join(', ');
+                if (manualRefresh) showToast(`Ainda faltam ${missingNames.length} participante(s) cadastrar.`);
+                return;
+            }
+
+            if (!currentSecretTicket && currentProfile && currentProfile.id && currentProfile.senhaHash) {
+                currentSecretTicket = await generateUnifiedTicket(currentProfile.id, currentProfile.senhaHash, currentProfile.emailHash || '');
+            }
+            if (!currentSecretTicket) {
+                showToast('Sessão inválida. Entre novamente na sua conta.');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json?t=${Date.now()}`, { cache: 'no-store' });
+                const existingTarget = res.ok ? await res.json() : null;
+                if (existingTarget && typeof existingTarget === 'string' && PARTICIPANTS.some(p => p.id === existingTarget)) {
+                    currentDrawnTargetId = existingTarget;
+                    lockedEl.classList.add('hidden');
+                    readyEl.classList.add('hidden');
+                    revealedEl.classList.remove('hidden');
+                    await renderDrawnPersonPanel(existingTarget);
+                    return;
+                }
+            } catch (err) {
+                console.warn(err);
+            }
+
+            lockedEl.classList.add('hidden');
+            revealedEl.classList.add('hidden');
+            readyEl.classList.remove('hidden');
+            if (manualRefresh) showToast('🎉 Todos já cadastraram! Sorteio liberado.');
+        }
+
+        async function waitForMyTicketResult(myTicketUrl, attempts = 8, delayMs = 450) {
+            for (let i = 0; i < attempts; i++) {
+                const res = await fetch(`${myTicketUrl}?t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const val = await res.json();
+                    if (val && typeof val === 'string' && PARTICIPANTS.some(p => p.id === val)) {
+                        return val;
+                    }
+                }
+                if (i < attempts - 1) {
+                    await new Promise(resolve => setTimeout(resolve, delayMs));
+                }
+            }
+            return null;
+        }
+
+
+        async function blindPreGenerateDraw(silentIfNotReady = false) {
+            try {
+                await fetchPublicVitrine();
+                const count = getRegisteredCount();
+                if (count < PARTICIPANTS.length) {
+                    if (!silentIfNotReady) {
+                        showToast(`⏳ Ainda faltam ${PARTICIPANTS.length - count} participante(s) para preparar o sorteio.`);
+                    }
+                    return false;
+                }
+
+                const profiles = await Promise.all(PARTICIPANTS.map(async p => {
+                    const r = await fetch(`${DB_ROOT}/perfis/${p.id}.json?t=${Date.now()}`, { cache: 'no-store' });
+                    return r.ok ? await r.json() : null;
+                }));
+
+                if (profiles.some(p => !p || !p.id || !p.senhaHash)) {
+                    if (!silentIfNotReady) showToast('❌ Não foi possível validar todos os perfis.');
+                    return false;
+                }
+
+                const ids = PARTICIPANTS.map(p => p.id);
+                const shuffledTargets = generateDerangementIds(ids);
+                const uniqueReceivers = new Set(shuffledTargets);
+                if (
+                    shuffledTargets.length !== ids.length ||
+                    uniqueReceivers.size !== ids.length ||
+                    shuffledTargets.some((receiverId, idx) => receiverId === ids[idx])
+                ) {
+                    if (!silentIfNotReady) showToast('❌ Erro na validação do embaralhamento. Tente novamente.');
+                    return false;
+                }
+
+                let createdCount = 0;
+                let alreadyLockedCount = 0;
+
+                for (let i = 0; i < profiles.length; i++) {
+                    const giver = profiles[i];
+                    const receiverId = shuffledTargets[i];
+                    const giverTicket = await generateUnifiedTicket(giver.id, giver.senhaHash, giver.emailHash || '');
+                    const res = await fetch(`${DB_ROOT}/sorteio_seguro/${giverTicket}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(receiverId)
+                    });
+                    if (res.ok) {
+                        createdCount++;
+                    } else {
+                        alreadyLockedCount++;
+                    }
+                }
+
+                // Limpa referências locais imediatamente para que nem inspeção de memória revele os pares
+                shuffledTargets.length = 0;
+
+                if (createdCount === PARTICIPANTS.length) {
+                    showToast('🔒 Sorteio gerado e blindado no Firebase às cegas! Ninguém sabe os pares.');
+                    return true;
+                } else if (alreadyLockedCount > 0) {
+                    if (!silentIfNotReady) {
+                        showToast('🔐 O sorteio já estava previamente gerado e travado no Firebase!');
+                    }
+                    return true;
+                }
+                return false;
+            } catch (err) {
+                if (!silentIfNotReady) showToast('❌ Falha ao preparar sorteio às cegas.');
+                return false;
+            }
+        }
+
+        async function executeAndRevealDraw() {
+            if (!currentProfile) return;
+            if (!currentSecretTicket && currentProfile.id && currentProfile.senhaHash) {
+                currentSecretTicket = await generateUnifiedTicket(currentProfile.id, currentProfile.senhaHash, currentProfile.emailHash || '');
+            }
+            if (!currentSecretTicket) {
+                showToast('Sessão inválida. Entre novamente na sua conta.');
+                return;
+            }
+
+            const btn = document.getElementById('revealDrawBtn');
+            btn.disabled = true;
+            btn.textContent = '🎲 Sorteando...';
+
+            try {
+                await fetchPublicVitrine();
+                if (getRegisteredCount() < PARTICIPANTS.length) {
+                    showToast('⏳ Aguarde todos os 13 participantes cadastrarem.');
+                    await checkDrawAvailability(false);
+                    return;
+                }
+
+                const myTicketUrl = `${DB_ROOT}/sorteio_seguro/${currentSecretTicket}.json`;
+                let targetId = await waitForMyTicketResult(myTicketUrl, 1, 0);
+
+                if (!targetId) {
+                    const profiles = await Promise.all(PARTICIPANTS.map(async p => {
+                        const r = await fetch(`${DB_ROOT}/perfis/${p.id}.json?t=${Date.now()}`, { cache: 'no-store' });
+                        return r.ok ? await r.json() : null;
+                    }));
+
+                    if (profiles.some(p => !p || !p.id || !p.senhaHash)) {
+                        throw new Error('Nem todos os perfis foram carregados. Tente novamente.');
+                    }
+
+                    const ids = PARTICIPANTS.map(p => p.id);
+                    const shuffledTargets = generateDerangementIds(ids);
+
+                    // Validação rígida do ciclo: 13 únicos e ninguém tira a si mesmo
+                    const uniqueReceivers = new Set(shuffledTargets);
+                    if (
+                        shuffledTargets.length !== ids.length ||
+                        uniqueReceivers.size !== ids.length ||
+                        shuffledTargets.some((receiverId, idx) => receiverId === ids[idx])
+                    ) {
+                        throw new Error('Falha na validação do sorteio. Tente novamente.');
+                    }
+
+                    const drawMap = {};
+                    for (let i = 0; i < profiles.length; i++) {
+                        const giver = profiles[i];
+                        const receiverId = shuffledTargets[i];
+                        const giverTicket = await generateUnifiedTicket(giver.id, giver.senhaHash, giver.emailHash || '');
+                        drawMap[giverTicket] = receiverId;
+                    }
+
+                    // Gravação individual por $secretTicket (respeitando .write: false na raiz de sorteio_seguro e .write: !data.exists() em cada ticket)
+                    const entries = Object.entries(drawMap);
+                    for (const [ticketKey, receiverId] of entries) {
+                        await fetch(`${DB_ROOT}/sorteio_seguro/${ticketKey}.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(receiverId)
+                        }).catch(() => {});
+                    }
+
+                    targetId = await waitForMyTicketResult(myTicketUrl, 10, 400);
+                }
+
+                if (!targetId || !PARTICIPANTS.some(p => p.id === targetId)) {
+                    throw new Error('Não foi possível concluir o sorteio agora. Toque novamente para carregar seu resultado.');
+                }
+
+                currentDrawnTargetId = targetId;
+                document.getElementById('drawReadyState').classList.add('hidden');
+                document.getElementById('drawRevealedState').classList.remove('hidden');
+                await renderDrawnPersonPanel(targetId);
+                showToast('🎉 Sorteio concluído!');
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || 'Erro ao realizar o sorteio.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🎉 REVELAR MEU AMIGO SECRETO';
+            }
+        }
+
+        async function renderDrawnPersonPanel(targetId) {
+            const person = PARTICIPANTS.find(p => p.id === targetId);
+            if (!person) return;
+
+            document.getElementById('drawnAvatarBox').innerHTML = renderAvatarHtml(person);
+            document.getElementById('drawnPersonName').textContent = person.name;
+
+            const container = document.getElementById('drawnPersonWishes');
+            container.innerHTML = `<p class="text-xs text-[#FFFDF7]/90 text-center">Carregando lista de desejos de ${escapeHtml(person.name)}...</p>`;
+
+            try {
+                const res = await fetch(`${DB_ROOT}/perfis/${targetId}.json?t=${Date.now()}`, { cache: 'no-store' });
+                const profile = res.ok ? await res.json() : null;
+                const items = profile && Array.isArray(profile.wishItems) && profile.wishItems.length
+                    ? profile.wishItems
+                    : (profile && profile.wish ? [profile.wish] : []);
+
+                currentDrawnTargetWishes = items;
+
+                if (!items.length) {
+                    container.innerHTML = `
+                        <div class="rounded-2xl bg-[#580B10] border border-[#F7C948]/70 p-4 text-center">
+                            <p class="text-xs text-[#FFFDF7]/90">${escapeHtml(person.name)} ainda não cadastrou opções de presente. Toque em "Atualizar desejos" mais tarde!</p>
+                        </div>`;
+                    return;
+                }
+
+                container.innerHTML = items.map((wish, idx) => `
+                    <div class="rounded-2xl bg-[#580B10] border border-[#F7C948] p-4 space-y-2">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#FFE07D]">Opção ${idx + 1}</p>
+                        ${wish.photo ? `<img src="${wish.photo}" alt="Foto do presente ${idx + 1}" class="w-full max-h-48 object-contain rounded-xl bg-white p-1" onerror="this.style.display='none'">` : ''}
+                        <p class="font-bold text-base text-[#FFFDF7]">${escapeHtml(wish.title || 'Presente')}</p>
+                        ${wish.note ? `<p class="text-xs text-[#FFFDF7]/90">${escapeHtml(wish.note)}</p>` : ''}
+                        ${wish.link && /^https?:\/\//i.test(wish.link) ? `<a href="${escapeHtml(wish.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl gold-btn text-xs font-bold px-4 py-2">🛒 Ver na loja ↗</a>` : ''}
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = `<p class="text-xs text-rose-200 text-center">Erro ao carregar desejos.</p>`;
+            }
+        }
+
+        async function refreshDrawnPersonWishes() {
+            if (!currentDrawnTargetId) return;
+            await renderDrawnPersonPanel(currentDrawnTargetId);
+            showToast('Lista de desejos atualizada.');
+        }
+
+        async function copyDrawnResult() {
+            if (!currentDrawnTargetId) return;
+            const person = PARTICIPANTS.find(p => p.id === currentDrawnTargetId);
+            if (!person) return;
+            try {
+                await navigator.clipboard.writeText(`Meu amigo secreto é: ${person.name}`);
+                showToast('📋 Nome copiado!');
+            } catch {
+                showToast(`Seu amigo secreto é: ${person.name}`);
+            }
+        }
+
+        function openGroupModal() {
+            renderGroupStatus();
+            const modal = document.getElementById('groupModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGroupModal() {
+            const modal = document.getElementById('groupModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderGiftCommentsListHtml(targetUserId, itemIndex) {
+            const userComments = giftCommentsCache[targetUserId] || {};
+            const itemObj = userComments[`item_${itemIndex}`] || {};
+            const list = Object.values(itemObj).sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+            if (!list.length) {
+                return `<p class="text-[11px] text-[#FFFDF7]/70 italic">Nenhum comentário anônimo ainda. Seja o primeiro a opinar!</p>`;
+            }
+            return list.map(c => `
+                <div class="rounded-lg bg-[#580B10]/90 border border-[#F7C948]/35 px-2.5 py-1.5 text-xs">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span class="text-[10px] font-bold text-[#FFE07D]">🕵️ Anônimo da turma</span>
+                        <span class="text-[9px] text-[#FFFDF7]/60">${formatCommentTime(c.createdAt)}</span>
+                    </div>
+                    <p class="text-[#FFFDF7] break-words leading-snug">${escapeHtml(c.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        function formatCommentTime(isoStr) {
+            if (!isoStr) return '';
+            try {
+                const d = new Date(isoStr);
+                return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' +
+                    d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            } catch {
+                return '';
+            }
+        }
+
+        async function fetchGiftCommentsForUser(targetUserId) {
+            try {
+                const res = await fetch(`${DB_ROOT}/comentarios_presentes/${targetUserId}.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return {};
+                const data = (await res.json()) || {};
+                giftCommentsCache[targetUserId] = data;
+                return data;
+            } catch (err) {
+                console.warn('Erro ao carregar comentários:', err);
+                return giftCommentsCache[targetUserId] || {};
+            }
+        }
+
+        async function submitAnonymousGiftComment(event, targetUserId, itemIndex, prefix) {
+            event.preventDefault();
+            if (!currentProfile || !currentProfile.id) {
+                showToast('🔒 Entre na sua conta para comentar nas sugestões.');
+                return;
+            }
+            const form = event.target;
+            const input = form.querySelector('input[name="commentText"]');
+            const btn = form.querySelector('button[type="submit"]');
+            const text = (input.value || '').trim();
+            if (!text) return;
+
+            btn.disabled = true;
+            btn.textContent = '...';
+            try {
+                const commentId = `c_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+                const autorHash = await sha256Hex(`${APP_SALT}::COMMENT::${currentProfile.id}`);
+                const payload = {
+                    text: text.slice(0, 220),
+                    autorHash,
+                    createdAt: new Date().toISOString()
+                };
+                const res = await fetch(`${DB_ROOT}/comentarios_presentes/${targetUserId}/item_${itemIndex}/${commentId}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('Falha ao enviar comentário');
+
+                if (!giftCommentsCache[targetUserId]) giftCommentsCache[targetUserId] = {};
+                if (!giftCommentsCache[targetUserId][`item_${itemIndex}`]) giftCommentsCache[targetUserId][`item_${itemIndex}`] = {};
+                giftCommentsCache[targetUserId][`item_${itemIndex}`][commentId] = payload;
+
+                input.value = '';
+                const listEl = document.getElementById(`comments_list_${prefix}_${targetUserId}_${itemIndex}`);
+                if (listEl) {
+                    listEl.innerHTML = renderGiftCommentsListHtml(targetUserId, itemIndex);
+                }
+                showToast('🕵️ Comentário anônimo enviado!');
+            } catch (err) {
+                console.error(err);
+                showToast('❌ Erro ao comentar. Verifique as regras do Firebase.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Enviar';
+            }
+        }
+
+        function buildAccordionWishCardHtml(profile, prefix = 'inline') {
+            if (!profile) {
+                return `<p class="text-xs text-[#FFFDF7]/85">Ainda não criou o cadastro.</p>`;
+            }
+            const items = Array.isArray(profile.wishItems) && profile.wishItems.length
+                ? profile.wishItems
+                : (profile.wish ? [profile.wish] : []);
+
+            if (!items.length) {
+                return `<p class="text-xs text-[#FFFDF7]/85">Cadastro feito, mas ainda não adicionou opções de presente.</p>`;
+            }
+
+            const targetUserId = profile.id;
+
+            return `
+                <div class="relative">
+                    <div id="santaSlot_drawer_${prefix}_${targetUserId}"></div>
+                    <p class="text-[11px] text-[#FFE07D] font-semibold mb-2 relative z-10">🎁 ${items.length} opção(ões) de presente cadastrada(s):</p>
+                    <div class="space-y-2.5 relative z-10">
+                        ${items.map((wish, idx) => `
+                            <div class="rounded-xl bg-[#9E1B24] border border-[#F7C948]/70 p-3 space-y-2">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-[#FFE07D]">Opção ${idx + 1}</p>
+                                ${wish.photo ? `<img src="${wish.photo}" alt="Foto do presente ${idx + 1}" class="w-full max-h-44 object-contain rounded-lg bg-white p-1" onerror="this.style.display='none'">` : ''}
+                                <p class="font-bold text-sm text-[#FFFDF7]">${escapeHtml(wish.title || 'Presente')}</p>
+                                ${wish.note ? `<p class="text-xs text-[#FFFDF7]/90">${escapeHtml(wish.note)}</p>` : ''}
+                                ${wish.link && /^https?:\/\//i.test(wish.link) ? `<a href="${escapeHtml(wish.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg gold-btn text-xs font-bold px-3 py-1.5">🛒 Abrir link da loja ↗</a>` : ''}
+
+                                <!-- CAIXA DE COMENTÁRIOS ANÔNIMOS DA TURMA -->
+                                <div class="mt-2 pt-2 border-t border-[#F7C948]/40 space-y-2">
+                                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#FFE07D]">💬 Comentários anônimos sobre este presente</p>
+                                    <div id="comments_list_${prefix}_${targetUserId}_${idx}" class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5">
+                                        ${renderGiftCommentsListHtml(targetUserId, idx)}
+                                    </div>
+                                    ${currentProfile ? `
+                                        <form onsubmit="submitAnonymousGiftComment(event, '${targetUserId}', ${idx}, '${prefix}')" class="flex items-center gap-1.5 pt-1">
+                                            <input type="text" name="commentText" required maxlength="220"
+                                                placeholder="Comente anonimamente sobre esse presente..."
+                                                class="flex-1 min-w-0 rounded-lg bg-[#580B10] border border-[#F7C948]/70 px-2.5 py-1.5 text-xs text-[#FFFDF7] placeholder-[#FFFDF7]/45 outline-none focus:border-[#FFE07D]">
+                                            <button type="submit"
+                                                class="px-2.5 py-1.5 rounded-lg gold-btn text-xs font-bold flex-shrink-0">
+                                                Enviar
+                                            </button>
+                                        </form>
+                                    ` : `
+                                        <p class="text-[10px] text-[#FFE07D]/85">Faça login para comentar anonimamente.</p>
+                                    `}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function toggleAccordionWishDetails(userId, prefix) {
+            const drawerId = `${prefix}_drawer_${userId}`;
+            const arrowId = `${prefix}_arrow_${userId}`;
+            const drawer = document.getElementById(drawerId);
+            const arrow = document.getElementById(arrowId);
+            if (!drawer) return;
+
+            const isCurrentlyOpen = !drawer.classList.contains('hidden');
+
+            document.querySelectorAll(`[data-drawer-group="${prefix}"]`).forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll(`[data-arrow-group="${prefix}"]`).forEach(el => {
+                el.textContent = '›';
+            });
+
+            if (isCurrentlyOpen) {
+                return;
+            }
+
+            drawer.classList.remove('hidden');
+            if (arrow) {
+                arrow.textContent = '⌄';
+            }
+
+            const person = PARTICIPANTS.find(p => p.id === userId);
+            drawer.innerHTML = `<p class="text-xs text-[#FFFDF7]/85">Carregando lista de desejos de <strong>${escapeHtml(person ? person.name : '')}</strong>...</p>`;
+
+            try {
+                const [res] = await Promise.all([
+                    fetch(`${DB_ROOT}/perfis/${userId}.json?t=${Date.now()}`, { cache: 'no-store' }),
+                    fetchGiftCommentsForUser(userId)
+                ]);
+                const profile = res.ok ? await res.json() : null;
+                drawer.innerHTML = buildAccordionWishCardHtml(profile, prefix);
+                maybeSpawnHiddenSanta(`drawer_${prefix}_${userId}`);
+            } catch (err) {
+                console.error(err);
+                drawer.innerHTML = `<p class="text-xs text-rose-200">Erro ao carregar os presentes.</p>`;
+            }
+        }
+
+        function renderParticipantAccordionItem(person, prefix) {
+            const registered = !!(publicVitrine[person.id] && publicVitrine[person.id].cadastrado);
+            const wrapper = document.createElement('div');
+            wrapper.className = 'rounded-2xl bg-[#580B10] border border-[#F7C948]/70 overflow-hidden';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.onclick = () => toggleAccordionWishDetails(person.id, prefix);
+            btn.className = 'w-full text-left flex items-center gap-3 hover:bg-[#42070B] p-3 transition';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'w-11 h-11 rounded-full overflow-hidden bg-[#FFFDF7] border border-[#F7C948] flex-shrink-0';
+            avatar.innerHTML = renderAvatarHtml(person);
+
+            const info = document.createElement('div');
+            info.className = 'min-w-0 flex-1';
+
+            const name = document.createElement('p');
+            name.className = 'font-bold text-sm sm:text-base text-[#FFFDF7]';
+            name.textContent = person.name;
+
+            const status = document.createElement('p');
+            status.className = registered ? 'text-[11px] text-[#FFE07D]' : 'text-[11px] text-[#FFFDF7]/75';
+            status.textContent = registered ? '✅ Cadastrado • Toque para abrir abaixo' : '⏳ Aguardando cadastro';
+
+            const arrow = document.createElement('span');
+            arrow.id = `${prefix}_arrow_${person.id}`;
+            arrow.dataset.arrowGroup = prefix;
+            arrow.className = 'text-[#FFE07D] text-xl font-bold px-1';
+            arrow.textContent = '›';
+
+            info.append(name, status);
+            btn.append(avatar, info, arrow);
+
+            const drawer = document.createElement('div');
+            drawer.id = `${prefix}_drawer_${person.id}`;
+            drawer.dataset.drawerGroup = prefix;
+            drawer.className = 'hidden border-t border-[#F7C948]/50 bg-[#42070B] p-3.5';
+
+            wrapper.append(btn, drawer);
+            return wrapper;
+        }
+
+        function renderGroupStatus() {
+            const list = document.getElementById('groupStatusList');
+            list.innerHTML = '';
+            PARTICIPANTS.forEach(person => {
+                list.appendChild(renderParticipantAccordionItem(person, 'modal'));
+            });
+        }
+
+        async function refreshInlineGroupList() {
+            await fetchPublicVitrine();
+            renderInlineGroupList();
+            showToast('Lista da turma atualizada.');
+        }
+
+        function renderInlineGroupList() {
+            const list = document.getElementById('inlineGroupList');
+            if (!list) return;
+            list.innerHTML = '';
+            PARTICIPANTS.forEach(person => {
+                list.appendChild(renderParticipantAccordionItem(person, 'inline'));
+            });
+        }
+
+        function escapeHtml(value) {
+            return String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+        }
+
+        function createWishCard(index, wish = {}) {
+            const card = document.createElement('div');
+            card.className = 'wish-option-card rounded-2xl border border-[#F7C948]/80 bg-[#580B10] p-4 space-y-3';
+            card.dataset.index = String(index);
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-bold text-[#FFE07D]">Opção de presente ${index + 1}</h4>
+                    ${index > 0 ? `<button type="button" class="text-xs text-rose-200 underline" onclick="removeWishOption(this)">Remover</button>` : '<span class="text-[10px] text-[#FFE07D]/85">Principal</span>'}
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">Nome do presente *</label>
+                    <input data-field="title" required maxlength="120" value="${escapeHtml(wish.title)}" placeholder="Ex.: Fone Bluetooth" class="w-full rounded-xl bg-[#9E1B24] border border-[#F7C948]/70 px-3 py-3 text-sm text-[#FFFDF7] placeholder-[#FFFDF7]/45 outline-none focus:border-[#FFE07D]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">Foto (opcional)</label>
+                    <input data-field="photoFile" type="file" accept="image/*" onchange="handleWishOptionPhoto(this)" class="block w-full text-xs text-[#FFFDF7]/90">
+                    <p data-field="photoStatus" class="text-[11px] text-[#FFE07D] mt-1">${wish.photo ? '✅ Foto anexada' : ''}</p>
+                    <input data-field="photo" type="hidden" value="${escapeHtml(wish.photo)}">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">Link da loja</label>
+                    <input data-field="link" type="url" value="${escapeHtml(wish.link)}" placeholder="https://..." class="w-full rounded-xl bg-[#9E1B24] border border-[#F7C948]/70 px-3 py-3 text-sm text-[#FFFDF7] placeholder-[#FFFDF7]/45 outline-none focus:border-[#FFE07D]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#FFE07D] mb-1.5">Descrição (tamanho, cor, voltagem, etc.)</label>
+                    <input data-field="note" maxlength="240" value="${escapeHtml(wish.note)}" placeholder="Ex.: tamanho M, cor preta" class="w-full rounded-xl bg-[#9E1B24] border border-[#F7C948]/70 px-3 py-3 text-sm text-[#FFFDF7] placeholder-[#FFFDF7]/45 outline-none focus:border-[#FFE07D]">
+                </div>`;
+            return card;
+        }
+
+        function renderWishEditor(items = []) {
+            const container = document.getElementById('wishItemsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            const validItems = Array.isArray(items) && items.length ? items : [{}];
+            validItems.forEach((wish, index) => container.appendChild(createWishCard(index, wish || {})));
+        }
+
+        function addWishOption() {
+            const container = document.getElementById('wishItemsContainer');
+            container.appendChild(createWishCard(container.querySelectorAll('.wish-option-card').length, {}));
+        }
+
+        function removeWishOption(button) {
+            const container = document.getElementById('wishItemsContainer');
+            if (container.querySelectorAll('.wish-option-card').length <= 1) return showToast('Mantenha pelo menos uma opção de presente.');
+            button.closest('.wish-option-card').remove();
+            Array.from(container.querySelectorAll('.wish-option-card')).forEach((card, index) => {
+                card.dataset.index = String(index);
+                card.querySelector('h4').textContent = `Opção de presente ${index + 1}`;
+            });
+        }
+
+        async function handleWishOptionPhoto(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024) {
+                showToast('Escolha uma imagem de até 8 MB.');
+                input.value = '';
+                return;
+            }
+            try {
+                const dataUrl = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+                const image = await new Promise((resolve, reject) => {
+                    const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = dataUrl;
+                });
+                const maxSide = 900;
+                const ratio = Math.min(1, maxSide / Math.max(image.width, image.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(image.width * ratio));
+                canvas.height = Math.max(1, Math.round(image.height * ratio));
+                canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+                const compressed = canvas.toDataURL('image/jpeg', 0.72);
+                const card = input.closest('.wish-option-card');
+                card.querySelector('[data-field="photo"]').value = compressed;
+                const statusEl = card.querySelector('[data-field="photoStatus"]');
+                if (statusEl) statusEl.textContent = '✅ Foto anexada';
+            } catch (err) {
+                console.error(err); showToast('Não foi possível processar a foto.');
+            }
+        }
+
+        async function saveWishItem(event) {
+            event.preventDefault();
+            if (!currentProfile) return showToast('Entre na sua conta primeiro.');
+            const btn = document.getElementById('saveWishBtn');
+            const cards = Array.from(document.querySelectorAll('#wishItemsContainer .wish-option-card'));
+            const wishItems = cards.map(card => ({
+                title: card.querySelector('[data-field="title"]').value.trim(),
+                link: card.querySelector('[data-field="link"]').value.trim(),
+                note: card.querySelector('[data-field="note"]').value.trim(),
+                photo: card.querySelector('[data-field="photo"]').value || ''
+            }));
+            if (!wishItems.length || wishItems.some(item => !item.title)) return showToast('Preencha o nome de todas as opções de presente.');
+            if (wishItems.some(item => item.link && !/^https?:\/\//i.test(item.link))) return showToast('Os links precisam começar com http:// ou https://.');
+            btn.disabled = true; btn.textContent = 'Salvando...';
+            try {
+                const updated = { ...currentProfile, wishItems, wish: wishItems[0] };
+                const res = await fetch(`${DB_ROOT}/perfis/${currentProfile.id}.json`, {
+                    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(updated)
+                });
+                if (!res.ok) throw new Error('Falha ao salvar desejos');
+                currentProfile = updated;
+                showToast(`💾 ${wishItems.length} opção(ões) salva(s)!`);
+                syncWishViewMode();
+            } catch (err) {
+                console.error(err); showToast('Não foi possível salvar. Verifique a conexão.');
+            } finally {
+                btn.disabled = false; btn.textContent = '💾 SALVAR MEUS DESEJOS NA NUVEM';
+            }
+        }
+
+        async function restoreSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!saved || !saved.userId || !saved.senhaHash) return;
+                const res = await fetch(`${DB_ROOT}/perfis/${saved.userId}.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('Falha ao restaurar sessão');
+                const profile = await res.json();
+                if (!profile || profile.senhaHash !== saved.senhaHash) {
+                    localStorage.removeItem(SESSION_KEY);
+                    return;
+                }
+                currentProfile = profile;
+                currentSecretTicket = await generateUnifiedTicket(saved.userId, saved.senhaHash, profile.emailHash || '');
+                currentRawEmail = profile.email || saved.email || localStorage.getItem(EMAIL_KEY_PREFIX + saved.userId) || '';
+                await fetchPublicVitrine();
+                enterLoggedArea();
+            } catch (err) {
+                console.warn('Não foi possível restaurar a sessão:', err);
+                localStorage.removeItem(SESSION_KEY);
+            }
+        }
+
+        // ==========================================================
+        // BALÃOZINHOS DE FALA DO PAPAI NOEL (APENAS EMOJI 🎅)
+        // ==========================================================
+        const SANTA_GUIDE_SEEN_KEY = 'amigo_secreto_2026_santa_guide_seen_v1';
+        const SANTA_SPEECH_BUBBLES = [
+            {
+                title: "🎅 Ho-ho-ho! Bem-vindo ao Amigo Secreto 2026!",
+                text: "Eu sou o Papai Noel oficial da turma! Preparei dois mini-jogos secretos aqui dentro enquanto vocês escolhem os presentes de no mínimo R$ 30,00."
+            },
+            {
+                title: "💬 1. Comentários Anônimos nos Presentes",
+                text: "Na aba Turma, abra a lista de qualquer participante e comente anonimamente nas sugestões de presente! Dê palpites, zoeiras ou dicas sem revelar quem você é."
+            },
+            {
+                title: "🔎 2. Caça aos 50 Papais Noéis Escondidos",
+                text: "Espalhei 50 Papais Noéis com códigos únicos pelo app! Eles aparecem embaralhados atrás das bordas dos cartões e dentro das listas da turma."
+            },
+            {
+                title: "🏆 3. Colete Códigos Únicos e Suba no Placar",
+                text: "Cada Papai Noel tem um código exclusivo salvo na nuvem. Quem clicar primeiro garante aquele código no próprio login! Veja a disputa na aba Placar."
+            }
+        ];
+
+        let currentBubbleIndex = 0;
+
+        function renderSantaSpeechBubble() {
+            const bubbleEl = document.getElementById('santaSpeechBubble');
+            const stepLabel = document.getElementById('santaBubbleStepLabel');
+            const dotsEl = document.getElementById('santaBubbleDots');
+            const prevBtn = document.getElementById('prevBubbleBtn');
+            const nextBtn = document.getElementById('nextBubbleBtn');
+            if (!bubbleEl) return;
+
+            const item = SANTA_SPEECH_BUBBLES[currentBubbleIndex];
+            bubbleEl.classList.remove('bubble-animate');
+            void bubbleEl.offsetWidth;
+            bubbleEl.classList.add('bubble-animate');
+
+            bubbleEl.innerHTML = `
+                <p class="font-bold text-[#9E1B24] mb-1">${item.title}</p>
+                <p class="text-[#3A070B]">${item.text}</p>
+            `;
+
+            stepLabel.textContent = `Balão ${currentBubbleIndex + 1} de ${SANTA_SPEECH_BUBBLES.length}`;
+            prevBtn.disabled = currentBubbleIndex === 0;
+            nextBtn.textContent = currentBubbleIndex === SANTA_SPEECH_BUBBLES.length - 1 ? '✅ Entendi!' : 'Próximo →';
+
+            dotsEl.innerHTML = SANTA_SPEECH_BUBBLES.map((_, idx) => `
+                <button type="button" onclick="openSantaGuideModal(${idx})"
+                    class="w-2.5 h-2.5 rounded-full transition ${idx === currentBubbleIndex ? 'bg-[#FFE07D] scale-110' : 'bg-[#FFFDF7]/35'}"></button>
+            `).join('');
+        }
+
+        function openSantaGuideModal(step = 0) {
+            currentBubbleIndex = Math.max(0, Math.min(SANTA_SPEECH_BUBBLES.length - 1, step));
+            renderSantaSpeechBubble();
+            const modal = document.getElementById('santaGuideModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            localStorage.setItem(SANTA_GUIDE_SEEN_KEY, '1');
+        }
+
+        function closeSantaGuideModal() {
+            const modal = document.getElementById('santaGuideModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function changeSantaBubble(delta) {
+            const next = currentBubbleIndex + delta;
+            if (next >= SANTA_SPEECH_BUBBLES.length) {
+                closeSantaGuideModal();
+                return;
+            }
+            if (next >= 0) {
+                currentBubbleIndex = next;
+                renderSantaSpeechBubble();
+            }
+        }
+
+        // ==========================================================
+        // JOGO DOS 50 PAPAIS NOÉIS (EMBARALHAMENTO REAL + SYNC FIREBASE)
+        // ==========================================================
+        let lastSantaSpotKey = '';
+        let isCapturingSanta = false;
+        let lastSantaSyncAt = 0;
+
+        const SANTA_HIDING_SPOTS = [
+            { key: 'auth_top_r', slotId: 'santaSlot_auth_top', area: 'auth', style: 'top: -18px; right: 24px; --peek-rot: 14deg; font-size: 32px;' },
+            { key: 'auth_top_l', slotId: 'santaSlot_auth_top', area: 'auth', style: 'top: -18px; left: 26px; --peek-rot: -15deg; font-size: 32px;' },
+            { key: 'auth_mid_l', slotId: 'santaSlot_auth_mid', area: 'auth', style: 'top: 140px; left: -16px; --peek-rot: -26deg; font-size: 30px;' },
+            { key: 'auth_mid_r', slotId: 'santaSlot_auth_mid', area: 'auth', style: 'top: 190px; right: -16px; --peek-rot: 26deg; font-size: 30px;' },
+            { key: 'auth_bot_l', slotId: 'santaSlot_auth_bottom', area: 'auth', style: 'bottom: -16px; left: 24px; --peek-rot: -16deg; font-size: 32px;' },
+            { key: 'auth_bot_r', slotId: 'santaSlot_auth_bottom', area: 'auth', style: 'bottom: -16px; right: 28px; --peek-rot: 16deg; font-size: 32px;' },
+            { key: 'reg_card_r', slotId: 'santaSlot_reg_card', area: 'auth', style: 'top: -16px; right: 14px; --peek-rot: 12deg; font-size: 28px;' },
+            { key: 'reg_card_l', slotId: 'santaSlot_reg_card', area: 'auth', style: 'bottom: -15px; left: 16px; --peek-rot: -14deg; font-size: 28px;' },
+
+            { key: 'rule_top_r', slotId: 'santaSlot_logged_rule', area: 'logged', style: 'top: -17px; right: 18px; --peek-rot: 14deg; font-size: 30px;' },
+            { key: 'rule_top_l', slotId: 'santaSlot_logged_rule', area: 'logged', style: 'top: -17px; left: 22px; --peek-rot: -14deg; font-size: 30px;' },
+            { key: 'banner_bot_c', slotId: 'santaSlot_santa_banner', area: 'logged', style: 'bottom: -15px; left: 46%; --peek-rot: 10deg; font-size: 28px;' },
+
+            { key: 'wish_bot_r', slotId: 'santaSlot_wish_list', area: 'wish', style: 'bottom: -16px; right: 18px; --peek-rot: -14deg; font-size: 32px;' },
+            { key: 'wish_bot_l', slotId: 'santaSlot_wish_list', area: 'wish', style: 'bottom: -16px; left: 20px; --peek-rot: 15deg; font-size: 32px;' },
+            { key: 'wish_top_c', slotId: 'santaSlot_wish_list', area: 'wish', style: 'top: -15px; right: 34%; --peek-rot: 11deg; font-size: 30px;' },
+
+            { key: 'group_top_l', slotId: 'santaSlot_group_list', area: 'group', style: 'top: -16px; left: 16px; --peek-rot: -15deg; font-size: 32px;' },
+            { key: 'group_top_r', slotId: 'santaSlot_group_list', area: 'group', style: 'top: -16px; right: 20px; --peek-rot: 15deg; font-size: 32px;' },
+            { key: 'group_bot_r', slotId: 'santaSlot_group_list', area: 'group', style: 'bottom: -16px; right: 20px; --peek-rot: 15deg; font-size: 32px;' },
+            { key: 'group_bot_l', slotId: 'santaSlot_group_list', area: 'group', style: 'bottom: -16px; left: 22px; --peek-rot: -14deg; font-size: 32px;' }
+        ];
+
+        function cryptoRandomInt(maxExclusive) {
+            if (maxExclusive <= 1) return 0;
+            if (window.crypto && window.crypto.getRandomValues) {
+                const arr = new Uint32Array(1);
+                window.crypto.getRandomValues(arr);
+                return arr[0] % maxExclusive;
+            }
+            return Math.floor(Math.random() * maxExclusive);
+        }
+
+        function shuffleArrayCrypto(list) {
+            const copy = [...list];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = cryptoRandomInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildSantaCodeList() {
+            const codes = [];
+            for (let i = 1; i <= TOTAL_SANTAS; i++) {
+                const num = String(i).padStart(2, '0');
+                const suffix = ((i * 7919 + 104729) % 8999 + 1000).toString(16).toUpperCase();
+                codes.push(`NOEL-${num}-${suffix}`);
+            }
+            return codes;
+        }
+
+        const ALL_50_SANTA_CODES = buildSantaCodeList();
+
+        async function refreshSantaGameData(manual = false) {
+            try {
+                const res = await fetch(`${DB_ROOT}/noels_capturados.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    santaCapturedMap = (await res.json()) || {};
+                    lastSantaSyncAt = Date.now();
+                }
+                updateSantaCounterUi();
+                if (currentVisibleSanta && santaCapturedMap[currentVisibleSanta.code]) {
+                    clearAllSantaSlots();
+                }
+                if (!document.getElementById('santaRankingModal').classList.contains('hidden')) {
+                    renderSantaRankingModal();
+                }
+                if (document.getElementById('rankingTab') && !document.getElementById('rankingTab').classList.contains('hidden')) {
+                    renderRankingTab();
+                }
+                if (manual) showToast('🎅 Placar de Papais Noéis atualizado!');
+            } catch (err) {
+                console.warn('Erro ao carregar Papais Noéis:', err);
+            }
+        }
+
+        function getAvailableSantaCodes() {
+            return ALL_50_SANTA_CODES.filter(code => !santaCapturedMap[code]);
+        }
+
+        function updateSantaCounterUi() {
+            const summaryEl = document.getElementById('santaCounterSummary');
+            if (!summaryEl) return;
+            const totalCaptured = Object.keys(santaCapturedMap).filter(c => ALL_50_SANTA_CODES.includes(c)).length;
+            const remaining = Math.max(0, TOTAL_SANTAS - totalCaptured);
+            const myCount = currentProfile
+                ? Object.values(santaCapturedMap).filter(entry => entry && entry.donoId === currentProfile.id).length
+                : 0;
+            summaryEl.textContent = `Seus Noéis: ${myCount} • Restam: ${remaining}/${TOTAL_SANTAS}`;
+        }
+
+        function clearAllSantaSlots() {
+            document.querySelectorAll('.santa-hide-btn').forEach(el => el.remove());
+            currentVisibleSanta = null;
+        }
+
+        async function maybeSpawnHiddenSanta(preferredArea = null) {
+            if (isCapturingSanta) return;
+            clearAllSantaSlots();
+
+            if (Date.now() - lastSantaSyncAt > 18000) {
+                await refreshSantaGameData(false);
+            }
+
+            const available = getAvailableSantaCodes();
+            if (!available.length) return;
+
+            const isLogged = !!currentProfile;
+            let eligibleSpots = [];
+
+            if (preferredArea && preferredArea.startsWith('drawer_')) {
+                const drawerSlot = document.getElementById(`santaSlot_${preferredArea}`);
+                if (drawerSlot) {
+                    const drawerVariants = [
+                        { key: `${preferredArea}_tr`, slotId: `santaSlot_${preferredArea}`, style: 'top: -15px; right: 14px; --peek-rot: 15deg; font-size: 30px;' },
+                        { key: `${preferredArea}_tl`, slotId: `santaSlot_${preferredArea}`, style: 'top: -15px; left: 16px; --peek-rot: -15deg; font-size: 30px;' },
+                        { key: `${preferredArea}_br`, slotId: `santaSlot_${preferredArea}`, style: 'bottom: -14px; right: 18px; --peek-rot: 13deg; font-size: 30px;' }
+                    ];
+                    eligibleSpots = shuffleArrayCrypto(drawerVariants);
+                }
+            } else {
+                const baseSpots = SANTA_HIDING_SPOTS.filter(s => {
+                    if (!isLogged) return s.area === 'auth';
+                    if (preferredArea) return s.area === preferredArea || s.area === 'logged';
+                    return s.area !== 'auth';
+                }).filter(s => {
+                    const slot = document.getElementById(s.slotId);
+                    return slot && slot.offsetParent !== null;
+                });
+
+                const nonRepeated = baseSpots.filter(s => s.key !== lastSantaSpotKey);
+                eligibleSpots = shuffleArrayCrypto(nonRepeated.length ? nonRepeated : baseSpots);
+            }
+
+            if (!eligibleSpots.length) return;
+            if (cryptoRandomInt(100) >= 82) return;
+
+            const shuffledCodes = shuffleArrayCrypto(available);
+            const chosenSpot = eligibleSpots[0];
+            const chosenCode = shuffledCodes[0];
+            const slotEl = document.getElementById(chosenSpot.slotId);
+            if (!slotEl) return;
+
+            lastSantaSpotKey = chosenSpot.key;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'santa-hide-btn';
+            btn.setAttribute('style', chosenSpot.style);
+            btn.title = 'Papai Noel escondido! Clique para capturar!';
+            btn.setAttribute('aria-label', 'Capturar Papai Noel');
+            btn.textContent = '🎅';
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                captureHiddenSanta(chosenCode, btn);
+            };
+
+            slotEl.appendChild(btn);
+            currentVisibleSanta = { code: chosenCode, slotId: chosenSpot.slotId };
+        }
+
+        function startSantaHidingLoop() {
+            if (santaSpawnTimer) clearInterval(santaSpawnTimer);
+            maybeSpawnHiddenSanta(currentProfile ? 'wish' : 'auth');
+            santaSpawnTimer = setInterval(() => {
+                const isGroupOpen = !document.getElementById('groupTab').classList.contains('hidden');
+                const isWishOpen = !document.getElementById('wishTab').classList.contains('hidden');
+                const isRankingOpen = !document.getElementById('rankingTab').classList.contains('hidden');
+                if (isRankingOpen) {
+                    refreshSantaGameData(false);
+                    return;
+                }
+                const area = !currentProfile ? 'auth' : (isGroupOpen ? 'group' : (isWishOpen ? 'wish' : 'logged'));
+                maybeSpawnHiddenSanta(area);
+            }, 13000);
+        }
+
+        async function captureHiddenSanta(code, btnEl) {
+            if (isCapturingSanta) return;
+            isCapturingSanta = true;
+            if (btnEl) btnEl.disabled = true;
+
+            try {
+                if (!currentProfile || !currentProfile.id) {
+                    pendingPreLoginSantaCode = code;
+                    localStorage.setItem(PENDING_SANTA_STORAGE_KEY, code);
+                    clearAllSantaSlots();
+                    showToast('🎅 Você achou um Papai Noel! Entre ou cadastre-se agora para guardar ele no seu login!');
+                    return;
+                }
+
+                const payload = {
+                    codigo: code,
+                    donoId: currentProfile.id,
+                    usuario: currentProfile.usuario,
+                    nome: currentProfile.nome,
+                    capturadoEm: new Date().toISOString()
+                };
+
+                const result = await atomicCreateIfNotExists(`${DB_ROOT}/noels_capturados/${code}.json`, payload);
+                clearAllSantaSlots();
+
+                if (!result.ok) {
+                    await refreshSantaGameData(false);
+                    const ownerName = result.existingData && result.existingData.nome
+                        ? result.existingData.nome
+                        : 'outro participante';
+                    showToast(`😅 Esse Papai Noel (${code}) acabou de ser pego por ${ownerName}!`);
+                    return;
+                }
+
+                santaCapturedMap[code] = payload;
+                lastSantaSyncAt = Date.now();
+                updateSantaCounterUi();
+                renderRankingTab();
+                const myTotal = Object.values(santaCapturedMap).filter(e => e && e.donoId === currentProfile.id).length;
+                showToast(`🎉 Papai Noel capturado! Código ${code} salvo no seu login (Total: ${myTotal})!`);
+            } catch (err) {
+                console.error(err);
+                if (btnEl) btnEl.disabled = false;
+                showToast('❌ Erro ao capturar Papai Noel. Verifique as regras do Firebase.');
+            } finally {
+                isCapturingSanta = false;
+            }
+        }
+
+        async function initSantaGameAfterLogin() {
+            await refreshSantaGameData(false);
+            const savedPending = pendingPreLoginSantaCode || localStorage.getItem(PENDING_SANTA_STORAGE_KEY) || '';
+            if (savedPending && ALL_50_SANTA_CODES.includes(savedPending)) {
+                pendingPreLoginSantaCode = '';
+                localStorage.removeItem(PENDING_SANTA_STORAGE_KEY);
+                await captureHiddenSanta(savedPending, null);
+            }
+            startSantaHidingLoop();
+            if (!localStorage.getItem(SANTA_GUIDE_SEEN_KEY)) {
+                openSantaGuideModal(0);
+            }
+        }
+
+        function buildRankingHtmlBlocks() {
+            const validEntries = Object.entries(santaCapturedMap)
+                .filter(([code, val]) => ALL_50_SANTA_CODES.includes(code) && val && val.donoId)
+                .map(([code, val]) => ({ ...val, codigo: code }));
+
+            const progressText = `${validEntries.length} de ${TOTAL_SANTAS} Papais Noéis já foram capturados pela turma!`;
+
+            const countsById = {};
+            PARTICIPANTS.forEach(p => { countsById[p.id] = 0; });
+            validEntries.forEach(entry => {
+                if (countsById[entry.donoId] !== undefined) {
+                    countsById[entry.donoId] += 1;
+                }
+            });
+
+            const sorted = [...PARTICIPANTS]
+                .map(p => ({ ...p, count: countsById[p.id] || 0 }))
+                .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+            const rankingHtml = sorted.map((person, idx) => {
+                const medal = idx === 0 && person.count > 0 ? '🥇' : (idx === 1 && person.count > 0 ? '🥈' : (idx === 2 && person.count > 0 ? '🥉' : `${idx + 1}º`));
+                const isMe = currentProfile && currentProfile.id === person.id;
+                return `
+                    <div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 ${isMe ? 'bg-[#9E1B24] border border-[#FFE07D]' : 'bg-[#580B10] border border-[#F7C948]/40'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 text-center font-bold text-xs text-[#FFE07D]">${medal}</span>
+                            <div class="w-8 h-8 rounded-full overflow-hidden bg-[#FFFDF7] border border-[#F7C948] flex-shrink-0">
+                                ${renderAvatarHtml(person)}
+                            </div>
+                            <p class="text-xs font-bold text-[#FFFDF7] truncate">${escapeHtml(person.name)} ${isMe ? '(Você)' : ''}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#42070B] border border-[#F7C948]/70 text-xs font-bold text-[#FFE07D] flex-shrink-0">
+                            🎅 ${person.count}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            const myCodes = currentProfile
+                ? validEntries.filter(e => e.donoId === currentProfile.id).map(e => e.codigo).sort()
+                : [];
+
+            const myCodesHtml = !myCodes.length
+                ? `<span class="text-[#FFFDF7]/75">Você ainda não capturou nenhum Papai Noel. Fique de olho nas bordas das telas!</span>`
+                : myCodes.map(code => `<span class="px-2 py-0.5 rounded-md bg-[#9E1B24] border border-[#F7C948]/70 font-mono font-bold text-[#FFE07D]">${escapeHtml(code)}</span>`).join('');
+
+            return { progressText, rankingHtml, myCodesHtml, myCount: myCodes.length };
+        }
+
+        function renderRankingTab() {
+            const listEl = document.getElementById('rankingTabList');
+            if (!listEl) return;
+            const { progressText, rankingHtml, myCodesHtml, myCount } = buildRankingHtmlBlocks();
+            document.getElementById('rankingTabProgress').textContent = progressText;
+            listEl.innerHTML = rankingHtml;
+            document.getElementById('rankingMyCodesBadge').textContent = `${myCount} código(s)`;
+            document.getElementById('rankingTabMyCodesList').innerHTML = myCodesHtml;
+        }
+
+        function openSantaRankingModal() {
+            const modal = document.getElementById('santaRankingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderSantaRankingModal();
+            refreshSantaGameData(false);
+        }
+
+        function closeSantaRankingModal() {
+            const modal = document.getElementById('santaRankingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderSantaRankingModal() {
+            const rankingListEl = document.getElementById('santaRankingList');
+            const myCodesEl = document.getElementById('mySantaCodesList');
+            const progressEl = document.getElementById('santaModalProgress');
+            if (!rankingListEl) return;
+            const { progressText, rankingHtml, myCodesHtml } = buildRankingHtmlBlocks();
+            progressEl.textContent = progressText;
+            rankingListEl.innerHTML = rankingHtml;
+            myCodesEl.innerHTML = myCodesHtml;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initSnowfall();
+            await fetchPublicVitrine();
+            await refreshSantaGameData(false);
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('preparar_sorteio') === '1') {
+                await blindPreGenerateDraw(false);
+            }
+            await restoreSession();
+            if (!currentProfile) {
+                startSantaHidingLoop();
+                if (!localStorage.getItem(SANTA_GUIDE_SEEN_KEY)) {
+                    openSantaGuideModal(0);
+                }
+            }
+        });
+
+        window.addEventListener('online', fetchPublicVitrine);
+    </script>
+</body>
+</html>
